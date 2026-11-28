@@ -8,7 +8,9 @@ import sys
 from tempfile import NamedTemporaryFile
 import unittest
 from unittest.mock import patch
+from types import SimpleNamespace
 
+from backend.pentest_tool.checks import REGISTRY
 from backend.pentest_tool.markers import SessionMarker, parse_markers
 
 
@@ -97,6 +99,31 @@ class PortalTests:
         query = "VS26-plain-text"
         response = self.client.get("/search", query_string={"q": query})
         self.assertEqual(self.assert_page(response, 200).search_echo, query)
+
+    def test_dashboard_regressions_on_seeded_portal(self):
+        app = self.app
+
+        class PortalClient:
+            def __init__(self):
+                self.session = app.test_client()
+
+            def get(self, path, params=None):
+                return self.wrap(self.session.get(path, query_string=params))
+
+            def post(self, path, data=None):
+                return self.wrap(self.session.post(path, data=data))
+
+            @staticmethod
+            def wrap(response):
+                return SimpleNamespace(status_code=response.status_code, headers=response.headers,
+                                       text=response.get_data(as_text=True))
+
+        for test_id, run in REGISTRY.items():
+            with self.subTest(test_id=test_id):
+                result = run({}, PortalClient)
+                self.assertEqual(result["status"], "INCONCLUSIVE")
+                self.assertEqual(result["regression"]["passed"], test_id != "V5" or self.build == "fixed",
+                                 result["observed"])
 
     def login(self, username, password, path="/login"):
         return self.client.post(path, data={"username": username, "password": password})
