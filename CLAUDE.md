@@ -11,6 +11,7 @@ Claude works here as **Tayyab's senior backend / application-security engineer**
 - **After wave 2:** verifier #2 audits wave 2. Once T2 passes, T5 (fixed portal) starts (decision Q-C).
 - Decisions Q-A/Q-B/Q-C are in BACKEND_PROGRESS §3a.
 - **Branch for this work:** `tayyab/backend-database` (checked out). Never commit backend work straight to `main`.
+- **Private repo (Tayyab, 2026-11-28):** gitignored files (`.env`, `*.db`, `results/`, `.claude/`, the competition PDF) are force-added and pushed too (`git add -f`). Skip only `__pycache__/`.
 
 ## How we work (one todo at a time)
 

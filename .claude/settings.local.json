@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(git ls-remote https://github.com/DEVCOPS-8997/VisioApp 2>&1)",
+      "PowerShell(cd \"$env:TEMP\\\\visio_remote\"; foreach\\($f in 'README.md','.gitignore','.env.example','requirements.txt','app.py','config.py','database.py','docs/API_CONTRACT.md','docs/DATABASE_SCHEMA.md','modules/member1/README.md','modules/member1/routes.py','templates/base.html'\\){ \"=== $f \\($\\(\\(Get-Item $f\\).Length\\) bytes\\)\"; Get-Content $f -TotalCount 40 }; git log --oneline | Select-Object -First 5)",
+      "Bash(/d/DevKit/venv/Scripts/python.exe -m pip list)",
+      "Bash(/d/DevKit/venv/Scripts/python.exe --version)",
+      "PowerShell($f = 'backend\\\\pentest_tool\\\\http_client.py','backend\\\\pentest_tool\\\\results.py','backend\\\\pentest_tool\\\\config.py','backend\\\\pentest_tool\\\\app.py','backend\\\\pentest_tool\\\\export.py','backend\\\\pentest_tool\\\\checks\\\\__init__.py','backend\\\\portal_vulnerable\\\\app.py','backend\\\\portal_vulnerable\\\\auth.py','backend\\\\portal_vulnerable\\\\db.py','backend\\\\portal_vulnerable\\\\routes.py','database\\\\schema.sql','database\\\\seeds\\\\seed.py','requirements.txt','.env.example','.gitignore','.claude\\\\settings.local.json'; foreach \\($x in $f\\) { \"===== $x\"; Get-Content $x -Raw })",
+      "PowerShell(Get-ChildItem frontend\\\\templates -Recurse -File | ForEach-Object { \"===== $\\($_.FullName.Replace\\(\\(Get-Location\\).Path+'\\\\',''\\)\\)\"; Get-Content $_.FullName -Raw }; \"===== checks/v1\"; Get-Content backend\\\\pentest_tool\\\\checks\\\\v1_sqli.py -Raw; \"===== validation\"; Get-Content backend\\\\pentest_tool\\\\validation.py -Raw; \"===== markers\"; Get-Content backend\\\\pentest_tool\\\\markers.py -Raw; git branch -a)",
+      "PowerShell(& \"D:\\\\DevKit\\\\venv\\\\Scripts\\\\python.exe\" \"C:\\\\Users\\\\TAYYAB~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c7b2846e0fc0f4df\\\\342255b9-4136-4656-8ee0-179cd3ed79e0\\\\scratchpad\\\\smoke_t2.py\"; & \"D:\\\\DevKit\\\\venv\\\\Scripts\\\\python.exe\" -c \"import runpy,sys; sys.argv=['x']; import importlib.util as u; s=u.spec_from_file_location\\('m', r'd:\\\\Projects\\\\VisioApp\\\\backend\\\\portal_vulnerable\\\\app.py'\\); m=u.module_from_spec\\(s\\); s.loader.exec_module\\(m\\); print\\('script-style import ok', m.TEMPLATES\\)\")",
+      "PowerShell(& \"D:\\\\DevKit\\\\venv\\\\Scripts\\\\python.exe\" \"C:\\\\Users\\\\TAYYAB~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c7b2846e0fc0f4df\\\\342255b9-4136-4656-8ee0-179cd3ed79e0\\\\scratchpad\\\\smoke_t3.py\")",
+      "Bash(\"D:/DevKit/venv/Scripts/python.exe\" -)",
+      "Bash(\"D:/DevKit/venv/Scripts/python.exe\" t2.py)",
+      "Bash(grep -v \"^\\\\s*$\")",
+      "Bash(\"D:/DevKit/venv/Scripts/python.exe\" smoke.py)"
+    ]
+  }
+}
