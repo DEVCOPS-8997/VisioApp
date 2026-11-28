@@ -17,7 +17,9 @@ Read in this order to resume: this file → [CLAUDE.md](CLAUDE.md) (rules, workf
 
 ## 2. Agents in flight at snapshot time
 
-1. **Verifier #4** audits the integration wave (I-1…I-14). On its report: fix findings, mark I-15, record in INTEGRATION_PROGRESS §4.
+1. **Integration wave PUSHED** as a0d6102 on `origin/tayyab/backend-database` (2026-11-28, at Tayyab's request, before verifier #4 finished).
+2. **Verifier #4 DONE:** 14/14 PASS. Its should-fix items and nits are applied and re-tested (INTEGRATION_PROGRESS §4). **Uncommitted:** push when Tayyab asks.
+3. Scratch E2E scripts: `scratchpad\e2e_portals.py` (36 checks, both builds) and `scratchpad\e2e_tool.py` (starts real portals on :5000, temp store). `serve_tool.py` runs the tool with a throwaway store.
 
 ## 3. Fixes applied after verification (all re-tested)
 

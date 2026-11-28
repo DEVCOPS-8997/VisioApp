@@ -194,7 +194,7 @@ input {
     background: var(--background);
 }
 
-.form-error {
+#login-error {
     margin-bottom: 1rem;
     padding: 0.65rem 0.75rem;
     border: 1px solid #c98278;
@@ -431,8 +431,10 @@ main:has(.portal-dashboard) {
     background: #19645b;
 }
 
-.session-marker,
-.status-marker {
+/* Contract markers are styled by id: API_SPEC §3 markup is exact, with no extra classes. */
+#session-marker,
+#admin-marker,
+#access-denied {
     display: inline-block;
     margin-block: 0.25rem 0.75rem;
     padding: 0.15rem 0.55rem;
@@ -444,7 +446,7 @@ main:has(.portal-dashboard) {
     letter-spacing: 0.04em;
 }
 
-.status-marker--denied {
+#access-denied {
     border-color: #c98278;
     background: #faebe8;
     color: #80291e;
@@ -459,7 +461,7 @@ main:has(.portal-dashboard) {
     font-size: 0.9375rem;
 }
 
-.search-echo {
+#search-echo {
     min-block-size: 2.75rem;
     padding: 0.65rem 0.75rem;
     border: 1px dashed var(--border);

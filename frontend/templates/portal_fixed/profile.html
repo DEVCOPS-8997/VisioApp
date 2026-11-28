@@ -6,13 +6,16 @@
 {% block content %}
     {% set subject = profile|default(none) %}
     {% if subject %}
-        <section id="profile" class="panel" data-user-id="{{ subject.id }}" aria-labelledby="profile-heading">
-            <h1 id="profile-heading"><span class="profile-name">{{ subject.display_name }}</span></h1>
-            <dl class="details">
-                <div><dt>Email</dt><dd><span class="profile-email">{{ subject.email }}</span></dd></div>
-                <div><dt>Profile ID</dt><dd>{{ subject.id }}</dd></div>
-            </dl>
-        </section>
+        {# Marker markup is exact (API_SPEC §3): no extra attributes on #profile; the wrapper carries the styling. #}
+        <div class="panel">
+            <section id="profile" data-user-id="{{ subject.id }}">
+                <h1><span class="profile-name">{{ subject.display_name }}</span></h1>
+                <dl class="details">
+                    <div><dt>Email</dt><dd><span class="profile-email">{{ subject.email }}</span></dd></div>
+                    <div><dt>Profile ID</dt><dd>{{ subject.id }}</dd></div>
+                </dl>
+            </section>
+        </div>
     {% else %}
         <h1>Profile unavailable</h1>
         <p>This profile could not be displayed.</p>

@@ -151,6 +151,7 @@ function setupDashboard(dashboard) {
     let results = [];
     let visibleResults = [];
     let loading = false;
+    let reloadQueued = false;
     let loaded = false;
     let loadFailed = false;
 
@@ -206,6 +207,8 @@ function setupDashboard(dashboard) {
 
     async function loadResults() {
         if (loading) {
+            // A run finished while a load was in flight: load once more afterwards so it shows up.
+            reloadQueued = true;
             return;
         }
         loading = true;
@@ -236,9 +239,13 @@ function setupDashboard(dashboard) {
             refresh.removeAttribute("aria-disabled");
         }
         renderResults();
+        if (reloadQueued) {
+            reloadQueued = false;
+            loadResults();
+        }
     }
 
-    const clear = dashboard.querySelector("[data-clear-results]");
+    const clear =dashboard.querySelector("[data-clear-results]");
 
     controls.hidden = false;
     refresh.hidden = false;
@@ -306,12 +313,13 @@ function fieldInput(test, field) {
     const input = document.createElement("input");
     input.id = id;
     input.name = field.name;
-    input.type = ["password", "number"].includes(field.type) ? field.type : "text";
+    // Number fields are text inputs with a numeric keypad, so whatever is typed reaches the API
+    // and its range/type message is shown (a type="number" input reports bad text as "").
+    input.type = field.type === "password" ? "password" : "text";
+    if (field.type === "number") input.inputMode = "numeric";
     input.autocomplete = "off";
     input.spellcheck = false;
     if (field.max_length) input.maxLength = field.max_length;
-    if (field.min !== undefined) input.min = field.min;
-    if (field.max !== undefined) input.max = field.max;
     if (field.default !== undefined && field.default !== null) input.value = String(field.default);
     const error = document.createElement("p");
     error.className = "field-error";

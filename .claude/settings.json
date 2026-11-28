@@ -10,7 +10,11 @@
       "Bash(/d/DevKit/venv/Scripts/python.exe \"C:/Users/TAYYAB~1/AppData/Local/Temp/claude/c7b2846e0fc0f4df/342255b9-4136-4656-8ee0-179cd3ed79e0/scratchpad/verify_int/portal_check.py\")",
       "Bash(/d/DevKit/venv/Scripts/python.exe \"C:/Users/TAYYAB~1/AppData/Local/Temp/claude/c7b2846e0fc0f4df/342255b9-4136-4656-8ee0-179cd3ed79e0/scratchpad/verify_int/tool_check.py\")",
       "Bash(/d/DevKit/venv/Scripts/python.exe \"C:/Users/TAYYAB~1/AppData/Local/Temp/claude/c7b2846e0fc0f4df/342255b9-4136-4656-8ee0-179cd3ed79e0/scratchpad/verify_int/report_check.py\")",
-      "Bash(grep -nB8 \"display:\" frontend/static/tool/tool.css)"
+      "Bash(grep -nB8 \"display:\" frontend/static/tool/tool.css)",
+      "PowerShell(& D:\\\\DevKit\\\\venv\\\\Scripts\\\\python.exe backend/portal_vulnerable/app.py)",
+      "PowerShell(& D:\\\\DevKit\\\\venv\\\\Scripts\\\\python.exe backend/pentest_tool/app.py)",
+      "PowerShell(foreach \\($u in \"http://127.0.0.1:5000/login\",\"http://127.0.0.1:5001/\"\\) { try { $r = Invoke-WebRequest $u -UseBasicParsing -TimeoutSec 5; \"$u -> $\\($r.StatusCode\\)\" } catch { \"$u -> $\\($_.Exception.Message\\)\" } }; \\(Invoke-WebRequest http://127.0.0.1:5001/api/v1/config -UseBasicParsing\\).Content.Substring\\(0,200\\))",
+      "PowerShell(git add -A)"
     ]
   }
 }

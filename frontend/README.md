@@ -21,7 +21,7 @@ Context (from the routes and the context processor):
 
 | Template | Variables |
 |---|---|
-| every page | `build` (`"vulnerable"`/`"fixed"`), `user` (row with `id, username, role, display_name, email`, or `None`) |
+| every page | `build` (`"vulnerable"`/`"fixed"`), `user` (row with `id, username, role, display_name`, or `None`; no `email`) |
 | `login.html`, `quick_login.html` | `error` (bool, `True` on a 401) |
 | `profile.html` | `profile` (`id, display_name, email`) |
 | `search.html` | `q` (`Markup` in the vulnerable build, plain `str` in the fixed build) |

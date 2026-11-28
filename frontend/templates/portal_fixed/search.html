@@ -17,6 +17,6 @@
         </form>
         <p class="search-query">Results for:</p>
         {# The route decides escaping: the vulnerable build passes Markup (raw, V5), the fixed build a plain str (escaped). #}
-        <div id="search-echo" class="search-echo">{{ query }}</div>
+        <div id="search-echo">{{ query }}</div>
     </section>
 {% endblock %}

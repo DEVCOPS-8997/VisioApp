@@ -39,7 +39,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done and smoke-tested · `[v]` 
 - [x] **I-12** `/report` route also passes `results=store.list()` (F-6)
 - [x] **I-13** E2E on both builds: every §3 marker present, build detected, flaws visible in vulnerable / blocked in fixed, Run All returns 5 results without a 500
 - [x] **I-14** T6.3 check `.env.example` and `requirements.txt`
-- [~] **I-15** Independent verifier audit of I-1…I-14
+- [x] **I-15** Independent verifier audit of I-1…I-14 (verifier #4: 14/14 PASS, should-fix items applied, uncommitted)
 - [x] **I-16** Refresh stale docs: CLAUDE.md focus + ownership note, AGENT.md, BACKEND_PROGRESS (T5.7/T6)
 
 ## 3. Still blocked on others
@@ -54,3 +54,4 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done and smoke-tested · `[v]` 
 | 2026-11-28 | I-8, I-9, I-12 | Tool: forms from config, Run / Run All, field errors, server exports, clear; report shows masked inputs/evidence/note; `/report` passes `results`. `e2e_tool.py` ALL PASS against real portals on :5000 (build detected `vulnerable`/`fixed`; run-all 5 results; Q-E). Browser check (Playwright): Run All, a V5 validation error, the report and the V5 reflection all render; console clean apart from favicon/expected 400 |
 | 2026-11-28 | I-11, I-14, I-16 | README rewritten to the real context; `.env.example` (PORTAL_SECRET_KEY, PORTAL_DB) and `requirements.txt` match the code; docs refreshed |
 | 2026-11-28 | I-15 | Verifier #4 started |
+| 2026-11-28 | I-15 | Verifier #4: I-1…I-14 PASS, no must-fix. Applied: (1) §3 markers now exact spec markup, no extra `class`/`aria` (styled by `#id` in portal.css; `#profile` wrapped in a `.panel` div); (2) `.env.example` says set shell env vars (nothing reads `.env`); nits: README `user` has no `email`, number fields send typed text so the API's message shows, dashboard reloads once more if a run finishes mid-load. Re-ran e2e_portals, e2e_tool and the verifier's portal/tool/report checks: ALL PASS. Open for the team: API_SPEC §2 says the `/admin` nav link shows to admins only in the fixed build; identical templates hide it from non-admins in both (V3 unaffected) |

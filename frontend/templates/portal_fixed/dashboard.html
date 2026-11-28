@@ -11,7 +11,7 @@
                 <div>
                     <h1>Dashboard</h1>
                     <p>Welcome, {{ display_name }}</p>
-                    <div id="session-marker" class="session-marker" data-user="{{ actor.username }}" data-role="{{ actor.role }}">LOGGED-IN</div>
+                    <div id="session-marker" data-user="{{ actor.username }}" data-role="{{ actor.role }}">LOGGED-IN</div>
                 </div>
                 <a class="button portal-dashboard__primary" href="{{ root }}/profile/{{ actor.id }}">View profile <span aria-hidden="true">↗</span></a>
             </header>

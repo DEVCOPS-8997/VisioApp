@@ -15,7 +15,7 @@
 {% block content %}
     <section class="panel error-panel" aria-labelledby="error-heading">
         <h1 id="error-heading">{{ heading }}</h1>
-        {% if status == 403 %}<div id="access-denied" class="status-marker status-marker--denied">ACCESS-DENIED</div>{% endif %}
+        {% if status == 403 %}<div id="access-denied">ACCESS-DENIED</div>{% endif %}
         <p>{{ summary }}</p>
         <a class="button button--secondary" href="{{ root }}/">Return to portal</a>
     </section>
