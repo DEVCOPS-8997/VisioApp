@@ -1,0 +1,27 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=e3]: "LAB BUILD: VULNERABLE"
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "Orbitline Portal" [ref=e6] [cursor=pointer]:
+        - /url: /
+      - navigation "Primary" [ref=e7]:
+        - link "Search" [ref=e8] [cursor=pointer]:
+          - /url: /search
+        - link "Sign in" [ref=e9] [cursor=pointer]:
+          - /url: /login
+  - main [ref=e10]:
+    - region "Sign in" [ref=e11]:
+      - heading "Sign in" [level=1] [ref=e12]
+      - generic [ref=e13]:
+        - generic [ref=e14]:
+          - generic [ref=e15]: Username
+          - textbox "Username" [ref=e16]
+        - generic [ref=e17]:
+          - generic [ref=e18]: Password
+          - textbox "Password" [ref=e19]
+        - button "Sign in" [ref=e20] [cursor=pointer]
+      - paragraph [ref=e21]:
+        - link "Quick sign in" [ref=e22] [cursor=pointer]:
+          - /url: /quick-login

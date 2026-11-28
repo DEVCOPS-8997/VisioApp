@@ -1,0 +1,515 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary [ref=e3]:
+    - link "Visio Scan Web security lab" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e8]:
+        - text: Visio
+        - generic [ref=e9]: Scan
+        - generic [ref=e10]: Web security lab
+    - navigation "Primary" [ref=e11]:
+      - link "Overview" [ref=e12] [cursor=pointer]:
+        - /url: /#overview
+      - link "Run tests" [ref=e15] [cursor=pointer]:
+        - /url: /#scanner
+      - link "Saved results" [ref=e18] [cursor=pointer]:
+        - /url: /#results
+      - link "Remediation report" [ref=e21] [cursor=pointer]:
+        - /url: /report
+    - generic [ref=e24]:
+      - paragraph [ref=e25]: Scope
+      - paragraph [ref=e26]:
+        - code [ref=e27]: http://127.0.0.1:5000
+      - list [ref=e28]:
+        - listitem [ref=e29]: Loopback target only
+        - listitem [ref=e30]: 3 s timeout, no redirects
+        - listitem [ref=e31]: At most 8 requests per test
+  - main [ref=e33]:
+    - generic [ref=e34]:
+      - region "How secure is the lab portal right now?" [ref=e35]:
+        - generic [ref=e36]:
+          - paragraph [ref=e37]: Security overview
+          - heading "How secure is the lab portal right now?" [level=1] [ref=e38]
+          - paragraph [ref=e39]: Every figure here comes from saved VisioScan runs. Run the five tests against each build, then compare.
+          - generic [ref=e40]:
+            - generic [ref=e41]:
+              - term [ref=e42]: Target
+              - definition [ref=e43]: http://127.0.0.1:5000
+            - generic [ref=e44]:
+              - term [ref=e45]: Detected build
+              - definition [ref=e46]:
+                - generic [ref=e47]: Vulnerable
+            - generic [ref=e48]:
+              - term [ref=e49]: Last run
+              - definition [ref=e50]:
+                - time [ref=e51]: 2 hours ago
+        - generic [ref=e52]:
+          - button "Run all tests" [ref=e53] [cursor=pointer]
+          - button "Re-check build" [ref=e56] [cursor=pointer]
+        - status [ref=e57]: 5 tests ready against the vulnerable build.
+      - generic "Key figures from saved results" [ref=e58]:
+        - generic [ref=e59]:
+          - term [ref=e60]: Saved runs
+          - definition [ref=e61]: "45"
+          - definition [ref=e62]: 5 tests covered · 9 Run All batches
+        - generic [ref=e65]:
+          - term [ref=e66]: Open findings
+          - definition [ref=e67]: —
+          - definition [ref=e68]: No vulnerable-build runs yet
+        - generic [ref=e71]:
+          - term [ref=e72]: Fixed build cleared
+          - definition [ref=e73]: —
+          - definition [ref=e74]:
+            - generic [ref=e76]: No fixed-build runs yet
+        - generic [ref=e79]:
+          - term [ref=e80]: Average test time
+          - definition [ref=e81]: 0 ms
+          - definition [ref=e82]: 9 HTTP requests sent in total
+      - generic [ref=e85]:
+        - region "Test activity" [ref=e86]:
+          - generic [ref=e87]:
+            - generic [ref=e88]:
+              - heading "Test activity" [level=2] [ref=e89]
+              - paragraph [ref=e90]: Saved runs per minute
+            - group "Chart measure" [ref=e91]:
+              - button "Runs" [pressed] [ref=e92] [cursor=pointer]
+              - button "Avg time" [ref=e93] [cursor=pointer]
+          - img "Line chart of 45 saved runs grouped per minute. Use the arrow keys to read each period." [ref=e95]:
+            - generic [ref=e96]: "0"
+            - generic [ref=e97]: "7.5"
+            - generic [ref=e98]: "15"
+            - generic [ref=e99]: "22.5"
+            - generic [ref=e100]: "30"
+            - generic [ref=e101]: 12:28 PM
+            - generic [ref=e102]: 12:29 PM
+            - generic [ref=e107]: "20"
+          - group [ref=e109]:
+            - generic "Show chart data as a table" [ref=e110] [cursor=pointer]
+        - region "Outcomes" [ref=e111]:
+          - generic [ref=e113]:
+            - heading "Outcomes" [level=2] [ref=e114]
+            - paragraph [ref=e115]: Share of saved runs by result
+          - group "Build shown in the outcome chart" [ref=e116]:
+            - button "All" [pressed] [ref=e117] [cursor=pointer]
+            - button "Vulnerable" [ref=e118] [cursor=pointer]
+            - button "Fixed" [ref=e119] [cursor=pointer]
+          - generic [ref=e120]:
+            - 'img "Donut chart of 45 runs: 0 vulnerable, 0 inconclusive, 0 not vulnerable, 45 error." [ref=e122]':
+              - generic [ref=e124] [cursor=pointer]
+              - generic [ref=e125]: "45"
+              - generic [ref=e126]: runs
+            - list "Outcome counts" [ref=e127]:
+              - listitem [ref=e128]:
+                - generic [ref=e130]: Vulnerable
+                - generic [ref=e131]: 0% (0)
+              - listitem [ref=e132]:
+                - generic [ref=e134]: Inconclusive
+                - generic [ref=e135]: 0% (0)
+              - listitem [ref=e136]:
+                - generic [ref=e138]: Not vulnerable
+                - generic [ref=e139]: 0% (0)
+              - listitem [ref=e140]:
+                - generic [ref=e142]: Error
+                - generic [ref=e143]: 100% (45)
+      - generic [ref=e144]:
+        - region "Remediation matrix" [ref=e145]:
+          - generic [ref=e146]:
+            - generic [ref=e147]:
+              - heading "Remediation matrix" [level=2] [ref=e148]
+              - paragraph [ref=e149]: Latest result for each test on each build
+            - link "Full report" [ref=e150] [cursor=pointer]:
+              - /url: /report
+              - text: Full report
+              - generic [aria-hidden] [ref=e151]: →
+          - generic [ref=e152]: 0 of 5 tests remediated (flaw shown before the fix, blocked after it)
+          - region "Remediation matrix" [ref=e155]:
+            - table [ref=e156]:
+              - rowgroup [ref=e157]:
+                - row [ref=e158]:
+                  - columnheader "Test" [ref=e159]
+                  - columnheader "Vulnerable build" [ref=e160]
+                  - columnheader "Fixed build" [ref=e161]
+                  - columnheader "Verdict" [ref=e162]
+              - rowgroup [ref=e163]:
+                - row [ref=e164]:
+                  - rowheader "V1 SQL injection" [ref=e165]:
+                    - generic [ref=e166]: V1
+                    - text: SQL injection
+                  - cell "Not run" [ref=e167]
+                  - cell "Not run" [ref=e168]
+                  - cell "○ No runs yet" [ref=e169]
+                - row [ref=e171]:
+                  - rowheader "V2 Authentication bypass" [ref=e172]:
+                    - generic [ref=e173]: V2
+                    - text: Authentication bypass
+                  - cell "Not run" [ref=e174]
+                  - cell "Not run" [ref=e175]
+                  - cell "○ No runs yet" [ref=e176]
+                - row [ref=e178]:
+                  - rowheader "V3 Privilege escalation" [ref=e179]:
+                    - generic [ref=e180]: V3
+                    - text: Privilege escalation
+                  - cell "Not run" [ref=e181]
+                  - cell "Not run" [ref=e182]
+                  - cell "○ No runs yet" [ref=e183]
+                - row [ref=e185]:
+                  - rowheader "V4 IDOR / broken access control" [ref=e186]:
+                    - generic [ref=e187]: V4
+                    - text: IDOR / broken access control
+                  - cell "Not run" [ref=e188]
+                  - cell "Not run" [ref=e189]
+                  - cell "○ No runs yet" [ref=e190]
+                - row [ref=e192]:
+                  - rowheader "V5 Reflected XSS" [ref=e193]:
+                    - generic [ref=e194]: V5
+                    - text: Reflected XSS
+                  - cell "Not run" [ref=e195]
+                  - cell "Not run" [ref=e196]
+                  - cell "○ No runs yet" [ref=e197]
+        - generic [ref=e199]:
+          - region "Quick actions" [ref=e200]:
+            - heading "Quick actions" [level=2] [ref=e202]
+            - generic [ref=e203]:
+              - button "Run all tests" [ref=e204] [cursor=pointer]
+              - link "Run one test" [ref=e207] [cursor=pointer]:
+                - /url: "#scanner"
+              - link "Open report" [ref=e210] [cursor=pointer]:
+                - /url: /report
+              - link "Export JSON" [ref=e213] [cursor=pointer]:
+                - /url: /api/v1/export.json
+          - region "Recent activity" [ref=e216]:
+            - generic [ref=e217]:
+              - heading "Recent activity" [level=2] [ref=e218]
+              - link "View all" [ref=e219] [cursor=pointer]:
+                - /url: "#results"
+                - text: View all →
+            - list [ref=e220]:
+              - listitem [ref=e221]:
+                - generic [ref=e223]:
+                  - strong [ref=e224]: V5 · Reflected XSS
+                  - generic [ref=e225]:
+                    - generic [ref=e226]: "! Error"
+                    - text: on the unreachable build
+                - time [ref=e228]: 2 hours ago
+              - listitem [ref=e229]:
+                - generic [ref=e231]:
+                  - strong [ref=e232]: V4 · IDOR / broken access control
+                  - generic [ref=e233]:
+                    - generic [ref=e234]: "! Error"
+                    - text: on the unreachable build
+                - time [ref=e236]: 2 hours ago
+              - listitem [ref=e237]:
+                - generic [ref=e239]:
+                  - strong [ref=e240]: V3 · Privilege escalation
+                  - generic [ref=e241]:
+                    - generic [ref=e242]: "! Error"
+                    - text: on the unreachable build
+                - time [ref=e244]: 2 hours ago
+              - listitem [ref=e245]:
+                - generic [ref=e247]:
+                  - strong [ref=e248]: V2 · Authentication bypass
+                  - generic [ref=e249]:
+                    - generic [ref=e250]: "! Error"
+                    - text: on the unreachable build
+                - time [ref=e252]: 2 hours ago
+              - listitem [ref=e253]:
+                - generic [ref=e255]:
+                  - strong [ref=e256]: V1 · SQL injection
+                  - generic [ref=e257]:
+                    - generic [ref=e258]: "! Error"
+                    - text: on the unreachable build
+                - time [ref=e260]: 2 hours ago
+              - listitem [ref=e261]:
+                - generic [ref=e263]:
+                  - strong [ref=e264]: V5 · Reflected XSS
+                  - generic [ref=e265]:
+                    - generic [ref=e266]: "! Error"
+                    - text: on the unreachable build
+                - time [ref=e268]: 2 hours ago
+      - region "Run security tests" [ref=e269]:
+        - generic [ref=e271]:
+          - heading "Run security tests" [level=2] [ref=e272]
+          - paragraph [ref=e273]: Each test sends a fresh, bounded session to the target. Change an input, then select Run.
+        - generic [ref=e274]:
+          - article [ref=e275]:
+            - generic [ref=e276]:
+              - generic [ref=e277]: V1
+              - generic [ref=e278]:
+                - heading "SQL injection" [level=3] [ref=e279]
+                - paragraph [ref=e280]:
+                  - code [ref=e281]: POST /login
+              - 'generic "Latest: Error on the unreachable build" [ref=e282]': "! Error"
+            - paragraph [ref=e284]:
+              - strong [ref=e285]: "Secure behaviour:"
+              - text: Lab test input cannot create an authenticated session; valid login still works.
+            - form "V1 inputs" [ref=e286]:
+              - generic [ref=e287]:
+                - generic [ref=e288]:
+                  - generic [ref=e289]: Lab test input (username field)
+                  - textbox "Lab test input (username field)" [ref=e290]
+                - generic [ref=e291]:
+                  - generic [ref=e292]: Password field value (optional)
+                  - textbox "Password field value (optional)" [ref=e293]
+              - button "Run V1" [ref=e294] [cursor=pointer]
+          - article [ref=e295]:
+            - generic [ref=e296]:
+              - generic [ref=e297]: V2
+              - generic [ref=e298]:
+                - heading "Authentication bypass" [level=3] [ref=e299]
+                - paragraph [ref=e300]:
+                  - code [ref=e301]: POST /quick-login
+              - 'generic "Latest: Error on the unreachable build" [ref=e302]': "! Error"
+            - paragraph [ref=e304]:
+              - strong [ref=e305]: "Secure behaviour:"
+              - text: Missing or incorrect password cannot create a session.
+            - form "V2 inputs" [ref=e306]:
+              - generic [ref=e307]:
+                - generic [ref=e308]:
+                  - generic [ref=e309]: Known dummy username
+                  - textbox "Known dummy username" [ref=e310]: alice
+                - generic [ref=e311]:
+                  - generic [ref=e312]: Wrong or blank password (optional)
+                  - textbox "Wrong or blank password (optional)" [ref=e313]
+              - button "Run V2" [ref=e314] [cursor=pointer]
+          - article [ref=e315]:
+            - generic [ref=e316]:
+              - generic [ref=e317]: V3
+              - generic [ref=e318]:
+                - heading "Privilege escalation" [level=3] [ref=e319]
+                - paragraph [ref=e320]:
+                  - code [ref=e321]: GET /admin
+              - 'generic "Latest: Error on the unreachable build" [ref=e322]': "! Error"
+            - paragraph [ref=e324]:
+              - strong [ref=e325]: "Secure behaviour:"
+              - text: Standard user is denied (403) regardless of the supplied role; real admin still gets in.
+            - form "V3 inputs" [ref=e326]:
+              - generic [ref=e327]:
+                - generic [ref=e328]:
+                  - generic [ref=e329]: Standard user
+                  - textbox "Standard user" [ref=e330]: alice
+                - generic [ref=e331]:
+                  - generic [ref=e332]: Standard user password
+                  - textbox "Standard user password" [ref=e333]: alice-lab-2026
+                - generic [ref=e334]:
+                  - generic [ref=e335]: Supplied role value
+                  - textbox "Supplied role value" [ref=e336]: admin
+              - button "Run V3" [ref=e337] [cursor=pointer]
+          - article [ref=e338]:
+            - generic [ref=e339]:
+              - generic [ref=e340]: V4
+              - generic [ref=e341]:
+                - heading "IDOR / broken access control" [level=3] [ref=e342]
+                - paragraph [ref=e343]:
+                  - code [ref=e344]: GET /profile/<id>
+              - 'generic "Latest: Error on the unreachable build" [ref=e345]': "! Error"
+            - paragraph [ref=e347]:
+              - strong [ref=e348]: "Secure behaviour:"
+              - text: User A receives 403 for User B's profile; own profile still loads.
+            - form "V4 inputs" [ref=e349]:
+              - generic [ref=e350]:
+                - generic [ref=e351]:
+                  - generic [ref=e352]: User A username
+                  - textbox "User A username" [ref=e353]: alice
+                - generic [ref=e354]:
+                  - generic [ref=e355]: User A password
+                  - textbox "User A password" [ref=e356]: alice-lab-2026
+                - generic [ref=e357]:
+                  - generic [ref=e358]: User A profile ID
+                  - textbox "User A profile ID" [ref=e359]: "2"
+                - generic [ref=e360]:
+                  - generic [ref=e361]: User B profile ID
+                  - textbox "User B profile ID" [ref=e362]: "3"
+                - generic [ref=e363]:
+                  - generic [ref=e364]: User B unique marker
+                  - textbox "User B unique marker" [ref=e365]: bob.okafor@orbitline.test
+              - button "Run V4" [ref=e366] [cursor=pointer]
+          - article [ref=e367]:
+            - generic [ref=e368]:
+              - generic [ref=e369]: V5
+              - generic [ref=e370]:
+                - heading "Reflected XSS" [level=3] [ref=e371]
+                - paragraph [ref=e372]:
+                  - code [ref=e373]: GET /search
+              - 'generic "Latest: Error on the unreachable build" [ref=e374]': "! Error"
+            - paragraph [ref=e376]:
+              - strong [ref=e377]: "Secure behaviour:"
+              - text: Marker is displayed as escaped text, not interpreted as markup.
+            - form "V5 inputs" [ref=e378]:
+              - generic [ref=e380]:
+                - generic [ref=e381]: Harmless local marker (must contain VS26)
+                - textbox "Harmless local marker (must contain VS26)" [ref=e382]
+              - button "Run V5" [ref=e383] [cursor=pointer]
+      - region "Saved results" [ref=e384]:
+        - generic [ref=e385]:
+          - generic [ref=e386]:
+            - generic [ref=e387]:
+              - heading "Saved results" [level=2] [ref=e388]
+              - status [ref=e389]: 45 saved results.
+            - button "Refresh" [ref=e391] [cursor=pointer]
+          - generic [ref=e392]:
+            - generic [ref=e393]:
+              - generic [ref=e394]: Search
+              - searchbox "Search" [ref=e395]
+            - generic [ref=e396]:
+              - generic [ref=e397]: Build
+              - combobox "Build" [ref=e398]:
+                - option "All builds" [selected]
+                - option "Vulnerable"
+                - option "Fixed"
+                - option "Unclassified"
+            - generic [ref=e399]:
+              - generic [ref=e400]: Status
+              - combobox "Status" [ref=e401]:
+                - option "All statuses" [selected]
+                - option "Vulnerable"
+                - option "Not vulnerable"
+                - option "Inconclusive"
+                - option "Error"
+          - region "Saved results table" [ref=e402]:
+            - table "Saved outcomes, newest first" [ref=e403]:
+              - caption [ref=e404]: Saved outcomes, newest first
+              - rowgroup [ref=e405]:
+                - row [ref=e406]:
+                  - columnheader "Test" [ref=e407]
+                  - columnheader "Build" [ref=e408]
+                  - columnheader "Status" [ref=e409]
+                  - columnheader "Time" [ref=e410]
+                  - columnheader "Requests" [ref=e411]
+                  - columnheader "Recorded" [ref=e412]
+                  - columnheader "Details" [ref=e413]
+              - rowgroup [ref=e415]:
+                - row [ref=e416]:
+                  - rowheader "V5 Reflected XSS" [ref=e417]:
+                    - generic [ref=e418]: V5
+                    - text: Reflected XSS
+                  - cell "Unreachable" [ref=e419]
+                  - cell "! Error" [ref=e420]
+                  - cell "0 ms" [ref=e422]
+                  - cell "0" [ref=e423]
+                  - cell [ref=e424]:
+                    - time [ref=e425]: Nov 28, 2026, 12:29 PM
+                  - cell [ref=e426]:
+                    - button "Details for V5 Reflected XSS" [ref=e427] [cursor=pointer]: Details ▾
+                - row [ref=e428]:
+                  - rowheader "V4 IDOR / broken access control" [ref=e429]:
+                    - generic [ref=e430]: V4
+                    - text: IDOR / broken access control
+                  - cell "Unreachable" [ref=e431]
+                  - cell "! Error" [ref=e432]
+                  - cell "0 ms" [ref=e434]
+                  - cell "0" [ref=e435]
+                  - cell [ref=e436]:
+                    - time [ref=e437]: Nov 28, 2026, 12:29 PM
+                  - cell [ref=e438]:
+                    - button "Details for V4 IDOR / broken access control" [ref=e439] [cursor=pointer]: Details ▾
+                - row [ref=e440]:
+                  - rowheader "V3 Privilege escalation" [ref=e441]:
+                    - generic [ref=e442]: V3
+                    - text: Privilege escalation
+                  - cell "Unreachable" [ref=e443]
+                  - cell "! Error" [ref=e444]
+                  - cell "0 ms" [ref=e446]
+                  - cell "0" [ref=e447]
+                  - cell [ref=e448]:
+                    - time [ref=e449]: Nov 28, 2026, 12:29 PM
+                  - cell [ref=e450]:
+                    - button "Details for V3 Privilege escalation" [ref=e451] [cursor=pointer]: Details ▾
+                - row [ref=e452]:
+                  - rowheader "V2 Authentication bypass" [ref=e453]:
+                    - generic [ref=e454]: V2
+                    - text: Authentication bypass
+                  - cell "Unreachable" [ref=e455]
+                  - cell "! Error" [ref=e456]
+                  - cell "0 ms" [ref=e458]
+                  - cell "0" [ref=e459]
+                  - cell [ref=e460]:
+                    - time [ref=e461]: Nov 28, 2026, 12:29 PM
+                  - cell [ref=e462]:
+                    - button "Details for V2 Authentication bypass" [ref=e463] [cursor=pointer]: Details ▾
+                - row [ref=e464]:
+                  - rowheader "V1 SQL injection" [ref=e465]:
+                    - generic [ref=e466]: V1
+                    - text: SQL injection
+                  - cell "Unreachable" [ref=e467]
+                  - cell "! Error" [ref=e468]
+                  - cell "0 ms" [ref=e470]
+                  - cell "1" [ref=e471]
+                  - cell [ref=e472]:
+                    - time [ref=e473]: Nov 28, 2026, 12:29 PM
+                  - cell [ref=e474]:
+                    - button "Details for V1 SQL injection" [ref=e475] [cursor=pointer]: Details ▾
+                - row [ref=e476]:
+                  - rowheader "V5 Reflected XSS" [ref=e477]:
+                    - generic [ref=e478]: V5
+                    - text: Reflected XSS
+                  - cell "Unreachable" [ref=e479]
+                  - cell "! Error" [ref=e480]
+                  - cell "0 ms" [ref=e482]
+                  - cell "0" [ref=e483]
+                  - cell [ref=e484]:
+                    - time [ref=e485]: Nov 28, 2026, 12:29 PM
+                  - cell [ref=e486]:
+                    - button "Details for V5 Reflected XSS" [ref=e487] [cursor=pointer]: Details ▾
+                - row [ref=e488]:
+                  - rowheader "V4 IDOR / broken access control" [ref=e489]:
+                    - generic [ref=e490]: V4
+                    - text: IDOR / broken access control
+                  - cell "Unreachable" [ref=e491]
+                  - cell "! Error" [ref=e492]
+                  - cell "0 ms" [ref=e494]
+                  - cell "0" [ref=e495]
+                  - cell [ref=e496]:
+                    - time [ref=e497]: Nov 28, 2026, 12:29 PM
+                  - cell [ref=e498]:
+                    - button "Details for V4 IDOR / broken access control" [ref=e499] [cursor=pointer]: Details ▾
+                - row [ref=e500]:
+                  - rowheader "V3 Privilege escalation" [ref=e501]:
+                    - generic [ref=e502]: V3
+                    - text: Privilege escalation
+                  - cell "Unreachable" [ref=e503]
+                  - cell "! Error" [ref=e504]
+                  - cell "0 ms" [ref=e506]
+                  - cell "0" [ref=e507]
+                  - cell [ref=e508]:
+                    - time [ref=e509]: Nov 28, 2026, 12:29 PM
+                  - cell [ref=e510]:
+                    - button "Details for V3 Privilege escalation" [ref=e511] [cursor=pointer]: Details ▾
+                - row [ref=e512]:
+                  - rowheader "V2 Authentication bypass" [ref=e513]:
+                    - generic [ref=e514]: V2
+                    - text: Authentication bypass
+                  - cell "Unreachable" [ref=e515]
+                  - cell "! Error" [ref=e516]
+                  - cell "0 ms" [ref=e518]
+                  - cell "0" [ref=e519]
+                  - cell [ref=e520]:
+                    - time [ref=e521]: Nov 28, 2026, 12:29 PM
+                  - cell [ref=e522]:
+                    - button "Details for V2 Authentication bypass" [ref=e523] [cursor=pointer]: Details ▾
+                - row [ref=e524]:
+                  - rowheader "V1 SQL injection" [ref=e525]:
+                    - generic [ref=e526]: V1
+                    - text: SQL injection
+                  - cell "Unreachable" [ref=e527]
+                  - cell "! Error" [ref=e528]
+                  - cell "0 ms" [ref=e530]
+                  - cell "1" [ref=e531]
+                  - cell [ref=e532]:
+                    - time [ref=e533]: Nov 28, 2026, 12:29 PM
+                  - cell [ref=e534]:
+                    - button "Details for V1 SQL injection" [ref=e535] [cursor=pointer]: Details ▾
+          - generic [ref=e536]:
+            - paragraph [ref=e537]: Showing 1–10 of 45
+            - generic [ref=e538]:
+              - button "Previous" [disabled] [ref=e539]
+              - button "Next" [ref=e540] [cursor=pointer]
+          - group "Downloads and storage" [ref=e541]:
+            - generic [ref=e542]:
+              - button "Filtered summary (JSON)" [ref=e543] [cursor=pointer]
+              - button "Filtered summary (CSV)" [ref=e544] [cursor=pointer]
+            - link "Export all results (JSON)" [ref=e545] [cursor=pointer]:
+              - /url: /api/v1/export.json
+            - link "Export all results (CSV)" [ref=e546] [cursor=pointer]:
+              - /url: /api/v1/export.csv
+            - button "Clear saved results" [ref=e547] [cursor=pointer]

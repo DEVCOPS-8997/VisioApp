@@ -1,0 +1,1487 @@
+[
+  {
+    "result_id": "r-20261128-122808-V1",
+    "test_id": "V1",
+    "name": "SQL injection",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/login",
+    "started_at": "2026-11-28T12:28:08+05:00",
+    "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122806",
+    "inputs": {
+      "test_username": "",
+      "test_password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "status": null,
+        "ms": 2019
+      }
+    ],
+    "request_count": 1,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122808-V2",
+    "test_id": "V2",
+    "name": "Authentication bypass",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/quick-login",
+    "started_at": "2026-11-28T12:28:08+05:00",
+    "expected_secure": "Missing or incorrect password cannot create a session.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122806",
+    "inputs": {
+      "username": "alice",
+      "password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122808-V3",
+    "test_id": "V3",
+    "name": "Privilege escalation",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/admin",
+    "started_at": "2026-11-28T12:28:08+05:00",
+    "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122806",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "role_value": "admin"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122808-V4",
+    "test_id": "V4",
+    "name": "IDOR / broken access control",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/profile/<id>",
+    "started_at": "2026-11-28T12:28:08+05:00",
+    "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122806",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "own_id": 2,
+      "target_id": 3,
+      "target_marker": "bob.okafor@orbitline.test"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122808-V5",
+    "test_id": "V5",
+    "name": "Reflected XSS",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/search",
+    "started_at": "2026-11-28T12:28:08+05:00",
+    "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122806",
+    "inputs": {
+      "marker": ""
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122810-V1",
+    "test_id": "V1",
+    "name": "SQL injection",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/login",
+    "started_at": "2026-11-28T12:28:10+05:00",
+    "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122808",
+    "inputs": {
+      "test_username": "",
+      "test_password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "status": null,
+        "ms": 2038
+      }
+    ],
+    "request_count": 1,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122810-V2",
+    "test_id": "V2",
+    "name": "Authentication bypass",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/quick-login",
+    "started_at": "2026-11-28T12:28:10+05:00",
+    "expected_secure": "Missing or incorrect password cannot create a session.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122808",
+    "inputs": {
+      "username": "alice",
+      "password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122810-V3",
+    "test_id": "V3",
+    "name": "Privilege escalation",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/admin",
+    "started_at": "2026-11-28T12:28:10+05:00",
+    "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122808",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "role_value": "admin"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122810-V4",
+    "test_id": "V4",
+    "name": "IDOR / broken access control",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/profile/<id>",
+    "started_at": "2026-11-28T12:28:10+05:00",
+    "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122808",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "own_id": 2,
+      "target_id": 3,
+      "target_marker": "bob.okafor@orbitline.test"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122810-V5",
+    "test_id": "V5",
+    "name": "Reflected XSS",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/search",
+    "started_at": "2026-11-28T12:28:10+05:00",
+    "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122808",
+    "inputs": {
+      "marker": ""
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122812-V1",
+    "test_id": "V1",
+    "name": "SQL injection",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/login",
+    "started_at": "2026-11-28T12:28:12+05:00",
+    "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122810",
+    "inputs": {
+      "test_username": "",
+      "test_password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "status": null,
+        "ms": 2038
+      }
+    ],
+    "request_count": 1,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122812-V2",
+    "test_id": "V2",
+    "name": "Authentication bypass",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/quick-login",
+    "started_at": "2026-11-28T12:28:12+05:00",
+    "expected_secure": "Missing or incorrect password cannot create a session.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122810",
+    "inputs": {
+      "username": "alice",
+      "password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122812-V3",
+    "test_id": "V3",
+    "name": "Privilege escalation",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/admin",
+    "started_at": "2026-11-28T12:28:12+05:00",
+    "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122810",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "role_value": "admin"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122812-V4",
+    "test_id": "V4",
+    "name": "IDOR / broken access control",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/profile/<id>",
+    "started_at": "2026-11-28T12:28:12+05:00",
+    "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122810",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "own_id": 2,
+      "target_id": 3,
+      "target_marker": "bob.okafor@orbitline.test"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122812-V5",
+    "test_id": "V5",
+    "name": "Reflected XSS",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/search",
+    "started_at": "2026-11-28T12:28:12+05:00",
+    "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122810",
+    "inputs": {
+      "marker": ""
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122856-V1",
+    "test_id": "V1",
+    "name": "SQL injection",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/login",
+    "started_at": "2026-11-28T12:28:56+05:00",
+    "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122854",
+    "inputs": {
+      "test_username": "",
+      "test_password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "status": null,
+        "ms": 2033
+      }
+    ],
+    "request_count": 1,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122856-V2",
+    "test_id": "V2",
+    "name": "Authentication bypass",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/quick-login",
+    "started_at": "2026-11-28T12:28:56+05:00",
+    "expected_secure": "Missing or incorrect password cannot create a session.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122854",
+    "inputs": {
+      "username": "alice",
+      "password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122856-V3",
+    "test_id": "V3",
+    "name": "Privilege escalation",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/admin",
+    "started_at": "2026-11-28T12:28:56+05:00",
+    "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122854",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "role_value": "admin"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122856-V4",
+    "test_id": "V4",
+    "name": "IDOR / broken access control",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/profile/<id>",
+    "started_at": "2026-11-28T12:28:56+05:00",
+    "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122854",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "own_id": 2,
+      "target_id": 3,
+      "target_marker": "bob.okafor@orbitline.test"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122856-V5",
+    "test_id": "V5",
+    "name": "Reflected XSS",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/search",
+    "started_at": "2026-11-28T12:28:56+05:00",
+    "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122854",
+    "inputs": {
+      "marker": ""
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122858-V1",
+    "test_id": "V1",
+    "name": "SQL injection",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/login",
+    "started_at": "2026-11-28T12:28:58+05:00",
+    "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122856",
+    "inputs": {
+      "test_username": "",
+      "test_password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "status": null,
+        "ms": 2038
+      }
+    ],
+    "request_count": 1,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122858-V2",
+    "test_id": "V2",
+    "name": "Authentication bypass",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/quick-login",
+    "started_at": "2026-11-28T12:28:58+05:00",
+    "expected_secure": "Missing or incorrect password cannot create a session.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122856",
+    "inputs": {
+      "username": "alice",
+      "password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122858-V3",
+    "test_id": "V3",
+    "name": "Privilege escalation",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/admin",
+    "started_at": "2026-11-28T12:28:58+05:00",
+    "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122856",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "role_value": "admin"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122858-V4",
+    "test_id": "V4",
+    "name": "IDOR / broken access control",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/profile/<id>",
+    "started_at": "2026-11-28T12:28:58+05:00",
+    "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122856",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "own_id": 2,
+      "target_id": 3,
+      "target_marker": "bob.okafor@orbitline.test"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122858-V5",
+    "test_id": "V5",
+    "name": "Reflected XSS",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/search",
+    "started_at": "2026-11-28T12:28:58+05:00",
+    "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122856",
+    "inputs": {
+      "marker": ""
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122900-V1",
+    "test_id": "V1",
+    "name": "SQL injection",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/login",
+    "started_at": "2026-11-28T12:29:00+05:00",
+    "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122858",
+    "inputs": {
+      "test_username": "",
+      "test_password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "status": null,
+        "ms": 2042
+      }
+    ],
+    "request_count": 1,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122900-V2",
+    "test_id": "V2",
+    "name": "Authentication bypass",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/quick-login",
+    "started_at": "2026-11-28T12:29:00+05:00",
+    "expected_secure": "Missing or incorrect password cannot create a session.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122858",
+    "inputs": {
+      "username": "alice",
+      "password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122900-V3",
+    "test_id": "V3",
+    "name": "Privilege escalation",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/admin",
+    "started_at": "2026-11-28T12:29:00+05:00",
+    "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122858",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "role_value": "admin"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122900-V4",
+    "test_id": "V4",
+    "name": "IDOR / broken access control",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/profile/<id>",
+    "started_at": "2026-11-28T12:29:00+05:00",
+    "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122858",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "own_id": 2,
+      "target_id": 3,
+      "target_marker": "bob.okafor@orbitline.test"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122900-V5",
+    "test_id": "V5",
+    "name": "Reflected XSS",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/search",
+    "started_at": "2026-11-28T12:29:00+05:00",
+    "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122858",
+    "inputs": {
+      "marker": ""
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122919-V1",
+    "test_id": "V1",
+    "name": "SQL injection",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/login",
+    "started_at": "2026-11-28T12:29:19+05:00",
+    "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122917",
+    "inputs": {
+      "test_username": "",
+      "test_password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "status": null,
+        "ms": 2059
+      }
+    ],
+    "request_count": 1,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122919-V2",
+    "test_id": "V2",
+    "name": "Authentication bypass",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/quick-login",
+    "started_at": "2026-11-28T12:29:19+05:00",
+    "expected_secure": "Missing or incorrect password cannot create a session.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122917",
+    "inputs": {
+      "username": "alice",
+      "password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122920-V3",
+    "test_id": "V3",
+    "name": "Privilege escalation",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/admin",
+    "started_at": "2026-11-28T12:29:20+05:00",
+    "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122917",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "role_value": "admin"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122920-V4",
+    "test_id": "V4",
+    "name": "IDOR / broken access control",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/profile/<id>",
+    "started_at": "2026-11-28T12:29:20+05:00",
+    "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122917",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "own_id": 2,
+      "target_id": 3,
+      "target_marker": "bob.okafor@orbitline.test"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122920-V5",
+    "test_id": "V5",
+    "name": "Reflected XSS",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/search",
+    "started_at": "2026-11-28T12:29:20+05:00",
+    "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122917",
+    "inputs": {
+      "marker": ""
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122922-V1",
+    "test_id": "V1",
+    "name": "SQL injection",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/login",
+    "started_at": "2026-11-28T12:29:22+05:00",
+    "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122920",
+    "inputs": {
+      "test_username": "",
+      "test_password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "status": null,
+        "ms": 2033
+      }
+    ],
+    "request_count": 1,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122922-V2",
+    "test_id": "V2",
+    "name": "Authentication bypass",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/quick-login",
+    "started_at": "2026-11-28T12:29:22+05:00",
+    "expected_secure": "Missing or incorrect password cannot create a session.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122920",
+    "inputs": {
+      "username": "alice",
+      "password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122922-V3",
+    "test_id": "V3",
+    "name": "Privilege escalation",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/admin",
+    "started_at": "2026-11-28T12:29:22+05:00",
+    "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122920",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "role_value": "admin"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122922-V4",
+    "test_id": "V4",
+    "name": "IDOR / broken access control",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/profile/<id>",
+    "started_at": "2026-11-28T12:29:22+05:00",
+    "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122920",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "own_id": 2,
+      "target_id": 3,
+      "target_marker": "bob.okafor@orbitline.test"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122922-V5",
+    "test_id": "V5",
+    "name": "Reflected XSS",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/search",
+    "started_at": "2026-11-28T12:29:22+05:00",
+    "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122920",
+    "inputs": {
+      "marker": ""
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122924-V1",
+    "test_id": "V1",
+    "name": "SQL injection",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/login",
+    "started_at": "2026-11-28T12:29:24+05:00",
+    "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122922",
+    "inputs": {
+      "test_username": "",
+      "test_password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/login",
+        "status": null,
+        "ms": 2015
+      }
+    ],
+    "request_count": 1,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122924-V2",
+    "test_id": "V2",
+    "name": "Authentication bypass",
+    "build": "unreachable",
+    "method": "POST",
+    "target_route": "/quick-login",
+    "started_at": "2026-11-28T12:29:24+05:00",
+    "expected_secure": "Missing or incorrect password cannot create a session.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122922",
+    "inputs": {
+      "username": "alice",
+      "password": "***"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122924-V3",
+    "test_id": "V3",
+    "name": "Privilege escalation",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/admin",
+    "started_at": "2026-11-28T12:29:24+05:00",
+    "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122922",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "role_value": "admin"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122924-V4",
+    "test_id": "V4",
+    "name": "IDOR / broken access control",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/profile/<id>",
+    "started_at": "2026-11-28T12:29:24+05:00",
+    "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122922",
+    "inputs": {
+      "username": "alice",
+      "password": "***",
+      "own_id": 2,
+      "target_id": 3,
+      "target_marker": "bob.okafor@orbitline.test"
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  },
+  {
+    "result_id": "r-20261128-122924-V5",
+    "test_id": "V5",
+    "name": "Reflected XSS",
+    "build": "unreachable",
+    "method": "GET",
+    "target_route": "/search",
+    "started_at": "2026-11-28T12:29:24+05:00",
+    "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+    "status": "ERROR",
+    "observed": "No response from target.",
+    "duration_ms": 0,
+    "batch_id": "b-20261128-122922",
+    "inputs": {
+      "marker": ""
+    },
+    "evidence": {
+      "baseline": "",
+      "attempt": "",
+      "snippet": ""
+    },
+    "regression": {
+      "check": "",
+      "passed": false,
+      "detail": "not run"
+    },
+    "requests": [],
+    "request_count": 0,
+    "note": "Connection refused: is the portal running on :5000?"
+  }
+]

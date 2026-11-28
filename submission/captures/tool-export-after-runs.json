@@ -1,0 +1,336 @@
+{
+  "generated_at": "2026-11-28T14:09:17+05:00",
+  "target": "http://127.0.0.1:5000",
+  "results": [
+    {
+      "result_id": "r-20261128-140833-V5",
+      "test_id": "V5",
+      "name": "Reflected XSS",
+      "build": "fixed",
+      "method": "GET",
+      "target_route": "/search",
+      "started_at": "2026-11-28T14:08:33+05:00",
+      "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+      "status": "ERROR",
+      "observed": "No response from target.",
+      "duration_ms": 1,
+      "batch_id": "b-20261128-140833",
+      "inputs": {
+        "marker": "<b>VS26</b>"
+      },
+      "evidence": {
+        "baseline": "",
+        "attempt": "",
+        "snippet": ""
+      },
+      "regression": {
+        "check": "",
+        "passed": false,
+        "detail": "not run"
+      },
+      "requests": [],
+      "request_count": 0,
+      "note": "Check module not implemented yet."
+    },
+    {
+      "result_id": "r-20261128-140833-V4",
+      "test_id": "V4",
+      "name": "IDOR / broken access control",
+      "build": "fixed",
+      "method": "GET",
+      "target_route": "/profile/<id>",
+      "started_at": "2026-11-28T14:08:33+05:00",
+      "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+      "status": "ERROR",
+      "observed": "No response from target.",
+      "duration_ms": 1,
+      "batch_id": "b-20261128-140833",
+      "inputs": {
+        "username": "alice",
+        "password": "***",
+        "own_id": 2,
+        "target_id": 3,
+        "target_marker": "bob.okafor@orbitline.test"
+      },
+      "evidence": {
+        "baseline": "",
+        "attempt": "",
+        "snippet": ""
+      },
+      "regression": {
+        "check": "",
+        "passed": false,
+        "detail": "not run"
+      },
+      "requests": [],
+      "request_count": 0,
+      "note": "Check module not implemented yet."
+    },
+    {
+      "result_id": "r-20261128-140833-V3",
+      "test_id": "V3",
+      "name": "Privilege escalation",
+      "build": "fixed",
+      "method": "GET",
+      "target_route": "/admin",
+      "started_at": "2026-11-28T14:08:33+05:00",
+      "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+      "status": "ERROR",
+      "observed": "No response from target.",
+      "duration_ms": 1,
+      "batch_id": "b-20261128-140833",
+      "inputs": {
+        "username": "alice",
+        "password": "***",
+        "role_value": "admin"
+      },
+      "evidence": {
+        "baseline": "",
+        "attempt": "",
+        "snippet": ""
+      },
+      "regression": {
+        "check": "",
+        "passed": false,
+        "detail": "not run"
+      },
+      "requests": [],
+      "request_count": 0,
+      "note": "Check module not implemented yet."
+    },
+    {
+      "result_id": "r-20261128-140833-V2",
+      "test_id": "V2",
+      "name": "Authentication bypass",
+      "build": "fixed",
+      "method": "POST",
+      "target_route": "/quick-login",
+      "started_at": "2026-11-28T14:08:33+05:00",
+      "expected_secure": "Missing or incorrect password cannot create a session.",
+      "status": "ERROR",
+      "observed": "No response from target.",
+      "duration_ms": 0,
+      "batch_id": "b-20261128-140833",
+      "inputs": {
+        "username": "alice",
+        "password": "***"
+      },
+      "evidence": {
+        "baseline": "",
+        "attempt": "",
+        "snippet": ""
+      },
+      "regression": {
+        "check": "",
+        "passed": false,
+        "detail": "not run"
+      },
+      "requests": [],
+      "request_count": 0,
+      "note": "Check module not implemented yet."
+    },
+    {
+      "result_id": "r-20261128-140833-V1",
+      "test_id": "V1",
+      "name": "SQL injection",
+      "build": "fixed",
+      "method": "POST",
+      "target_route": "/login",
+      "started_at": "2026-11-28T14:08:33+05:00",
+      "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+      "status": "ERROR",
+      "observed": "No response from target.",
+      "duration_ms": 0,
+      "batch_id": "b-20261128-140833",
+      "inputs": {
+        "test_username": "alice' --",
+        "test_password": "***"
+      },
+      "evidence": {
+        "baseline": "",
+        "attempt": "",
+        "snippet": ""
+      },
+      "regression": {
+        "check": "",
+        "passed": false,
+        "detail": "not run"
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "status": 200,
+          "ms": 2
+        }
+      ],
+      "request_count": 1,
+      "note": "Check module not implemented yet."
+    },
+    {
+      "result_id": "r-20261128-140701-V5",
+      "test_id": "V5",
+      "name": "Reflected XSS",
+      "build": "vulnerable",
+      "method": "GET",
+      "target_route": "/search",
+      "started_at": "2026-11-28T14:07:01+05:00",
+      "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+      "status": "ERROR",
+      "observed": "No response from target.",
+      "duration_ms": 1,
+      "batch_id": "b-20261128-140701",
+      "inputs": {
+        "marker": "<b>VS26</b>"
+      },
+      "evidence": {
+        "baseline": "",
+        "attempt": "",
+        "snippet": ""
+      },
+      "regression": {
+        "check": "",
+        "passed": false,
+        "detail": "not run"
+      },
+      "requests": [],
+      "request_count": 0,
+      "note": "Check module not implemented yet."
+    },
+    {
+      "result_id": "r-20261128-140701-V4",
+      "test_id": "V4",
+      "name": "IDOR / broken access control",
+      "build": "vulnerable",
+      "method": "GET",
+      "target_route": "/profile/<id>",
+      "started_at": "2026-11-28T14:07:01+05:00",
+      "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+      "status": "ERROR",
+      "observed": "No response from target.",
+      "duration_ms": 1,
+      "batch_id": "b-20261128-140701",
+      "inputs": {
+        "username": "alice",
+        "password": "***",
+        "own_id": 2,
+        "target_id": 3,
+        "target_marker": "bob.okafor@orbitline.test"
+      },
+      "evidence": {
+        "baseline": "",
+        "attempt": "",
+        "snippet": ""
+      },
+      "regression": {
+        "check": "",
+        "passed": false,
+        "detail": "not run"
+      },
+      "requests": [],
+      "request_count": 0,
+      "note": "Check module not implemented yet."
+    },
+    {
+      "result_id": "r-20261128-140701-V3",
+      "test_id": "V3",
+      "name": "Privilege escalation",
+      "build": "vulnerable",
+      "method": "GET",
+      "target_route": "/admin",
+      "started_at": "2026-11-28T14:07:01+05:00",
+      "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+      "status": "ERROR",
+      "observed": "No response from target.",
+      "duration_ms": 1,
+      "batch_id": "b-20261128-140701",
+      "inputs": {
+        "username": "alice",
+        "password": "***",
+        "role_value": "admin"
+      },
+      "evidence": {
+        "baseline": "",
+        "attempt": "",
+        "snippet": ""
+      },
+      "regression": {
+        "check": "",
+        "passed": false,
+        "detail": "not run"
+      },
+      "requests": [],
+      "request_count": 0,
+      "note": "Check module not implemented yet."
+    },
+    {
+      "result_id": "r-20261128-140701-V2",
+      "test_id": "V2",
+      "name": "Authentication bypass",
+      "build": "vulnerable",
+      "method": "POST",
+      "target_route": "/quick-login",
+      "started_at": "2026-11-28T14:07:01+05:00",
+      "expected_secure": "Missing or incorrect password cannot create a session.",
+      "status": "ERROR",
+      "observed": "No response from target.",
+      "duration_ms": 1,
+      "batch_id": "b-20261128-140701",
+      "inputs": {
+        "username": "alice",
+        "password": "***"
+      },
+      "evidence": {
+        "baseline": "",
+        "attempt": "",
+        "snippet": ""
+      },
+      "regression": {
+        "check": "",
+        "passed": false,
+        "detail": "not run"
+      },
+      "requests": [],
+      "request_count": 0,
+      "note": "Check module not implemented yet."
+    },
+    {
+      "result_id": "r-20261128-140701-V1",
+      "test_id": "V1",
+      "name": "SQL injection",
+      "build": "vulnerable",
+      "method": "POST",
+      "target_route": "/login",
+      "started_at": "2026-11-28T14:07:01+05:00",
+      "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+      "status": "ERROR",
+      "observed": "No response from target.",
+      "duration_ms": 6,
+      "batch_id": "b-20261128-140701",
+      "inputs": {
+        "test_username": "alice' --",
+        "test_password": "***"
+      },
+      "evidence": {
+        "baseline": "",
+        "attempt": "",
+        "snippet": ""
+      },
+      "regression": {
+        "check": "",
+        "passed": false,
+        "detail": "not run"
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "status": 200,
+          "ms": 2
+        }
+      ],
+      "request_count": 1,
+      "note": "Check module not implemented yet."
+    }
+  ]
+}

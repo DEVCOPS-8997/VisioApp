@@ -1,0 +1,107 @@
+Network capture: FIXED build (http://127.0.0.1:5000)
+Captured: 2026-11-28 09:08 UTC, Chromium (Playwright) browser session, the same data the DevTools Network tab shows.
+Same inputs as network-vulnerable-V1-V3.txt.
+Redaction: every Cookie and Set-Cookie value is replaced with [REDACTED]. The seed password is masked.
+Header list trimmed to the useful headers. Response bodies: only the marker lines are shown.
+("origin: null" and no referer header: the fixed build sends Referrer-Policy: no-referrer.)
+
+=====================================================================
+STEP 1 - V1 SQL injection attempt on POST /login
+Input: username = alice' --   password = anything
+=====================================================================
+
+>>> REQUEST
+POST /login HTTP/1.1
+content-length: 38
+content-type: application/x-www-form-urlencoded
+host: 127.0.0.1:5000
+origin: null
+
+username=alice%27+--&password=anything
+
+<<< RESPONSE
+HTTP/1.1 401 UNAUTHORIZED
+content-length: 2948
+content-security-policy: default-src 'self'
+content-type: text/html; charset=utf-8
+date: Sat, 28 Nov 2026 09:08:09 GMT
+referrer-policy: no-referrer
+server: Werkzeug/3.1.9 Python/3.12.3
+vary: Cookie
+x-content-type-options: nosniff
+x-frame-options: DENY
+
+[body excerpt: marker lines only]
+<meta name="portal-build" content="fixed">
+<title>Sign in | Orbitline Portal</title>
+<p id="login-error" role="alert">Invalid username or password</p>
+
+RESULT: 401 with the login-error marker. No Set-Cookie, no redirect, no session. The fix works.
+
+=====================================================================
+STEP 2 - V3 attempt: alice (standard user) requests GET /admin?role=admin
+=====================================================================
+
+>>> REQUEST
+POST /login HTTP/1.1
+content-length: 38
+content-type: application/x-www-form-urlencoded
+host: 127.0.0.1:5000
+origin: null
+
+username=alice&password=[MASKED seed password]
+
+<<< RESPONSE
+HTTP/1.1 302 FOUND
+location: /dashboard
+content-security-policy: default-src 'self'
+referrer-policy: no-referrer
+server: Werkzeug/3.1.9 Python/3.12.3
+set-cookie: [REDACTED]
+vary: Cookie
+x-content-type-options: nosniff
+x-frame-options: DENY
+
+----------------------------------------
+>>> REQUEST
+GET /dashboard HTTP/1.1
+cookie: [REDACTED]
+host: 127.0.0.1:5000
+
+<<< RESPONSE
+HTTP/1.1 200 OK
+content-length: 5748
+content-type: text/html; charset=utf-8
+
+[body excerpt: marker lines only]
+<meta name="portal-build" content="fixed">
+<title>Dashboard | Orbitline Portal</title>
+<div id="session-marker" data-user="alice" data-role="user">LOGGED-IN</div>
+
+(Regression: the valid login still works.)
+
+----------------------------------------
+>>> REQUEST
+GET /admin?role=admin HTTP/1.1
+cookie: [REDACTED]
+host: 127.0.0.1:5000
+
+<<< RESPONSE
+HTTP/1.1 403 FORBIDDEN
+content-length: 2762
+content-security-policy: default-src 'self'
+content-type: text/html; charset=utf-8
+date: Sat, 28 Nov 2026 09:08:10 GMT
+referrer-policy: no-referrer
+server: Werkzeug/3.1.9 Python/3.12.3
+vary: Cookie
+x-content-type-options: nosniff
+x-frame-options: DENY
+
+[body excerpt: marker lines only]
+<meta name="portal-build" content="fixed">
+<title>Access denied | Orbitline Portal</title>
+<div id="access-denied">ACCESS-DENIED</div>
+
+RESULT: 403 with ACCESS-DENIED. The URL role is ignored; the role comes from the database row
+for the signed-in user. The fix works.

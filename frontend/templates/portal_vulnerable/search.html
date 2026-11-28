@@ -4,8 +4,9 @@
 
 {% block content %}
     {% set query = q|default("") %}
+    <p class="eyebrow">Search</p>
     <h1>Search</h1>
-    <section class="panel" aria-labelledby="search-heading">
+    <section class="card" aria-labelledby="search-heading">
         <h2 id="search-heading">Search the portal</h2>
         <form class="search-form" role="search" method="get" action="{{ root }}/search">
             <div class="field">
@@ -15,8 +16,10 @@
             </div>
             <button class="button" type="submit">Search</button>
         </form>
-        <p class="search-query">Results for:</p>
-        {# The route decides escaping: the vulnerable build passes Markup (raw, V5), the fixed build a plain str (escaped). #}
-        <div id="search-echo">{{ query }}</div>
+        <div class="search-result">
+            <p class="search-query">Results for:</p>
+            {# The route decides escaping: the vulnerable build passes Markup (raw, V5), the fixed build a plain str (escaped). #}
+            <div id="search-echo">{{ query }}</div>
+        </div>
     </section>
 {% endblock %}

@@ -4,8 +4,9 @@
 
 {# Access is decided only by the /admin route (it returns 403 otherwise). The template never re-checks the role. #}
 {% block content %}
+    <p class="eyebrow">Administration</p>
     <h1>Administration</h1>
-    <section class="panel" aria-labelledby="admin-heading">
+    <section class="card card--accent" aria-labelledby="admin-heading">
         <h2 id="admin-heading">Administrator access</h2>
         <div id="admin-marker">ADMIN-PANEL-OK</div>
         <p>The administration panel is open for this session.</p>

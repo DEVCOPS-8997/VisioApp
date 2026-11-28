@@ -28,7 +28,25 @@ Read in this order to resume: this file → [CLAUDE.md](CLAUDE.md) (rules, workf
      - S4 has no vulnerable-build attack tests.
      - The ZIP script builds the wrong package.
    - Combined-copy scripts: `scratchpad\combined\`.
-4. Scratch E2E scripts: `scratchpad\e2e_portals.py` (36 checks, both builds) and `scratchpad\e2e_tool.py` (starts real portals on :5000, temp store). `serve_tool.py` runs the tool with a throwaway store.
+4. **UI redesign DONE and verified (2026-11-28, uncommitted).** Report page (hero + scorecard + warn/error tones), sidebar `aria-current` scroll-spy, portal restyle (navy sidebar when signed in, split sign-in card, new dashboard/profile/search/admin/error; `portal_fixed/` diff-identical) all done. Checks: e2e_portals ALL PASS, portal_check FAILS [], e2e_tool ALL PASS, report_check OK; Playwright: console clean except favicon 404. The original notes follow for history:
+   **(History) UI redesign IN PROGRESS (2026-11-28, uncommitted).** Tayyab asked: improve the tool/portal UI from 4 reference images (navy sidebar, KPI cards, line chart, donut, tables, quick actions, recent activity, split login card). Data must be real (only `/api/v1/config` + `/api/v1/results`), never sample data.
+   - **DONE, not yet browser-tested:** `frontend/templates/tool/base.html` (sidebar layout, scroll-spy nav), `tool/index.html` (hero + KPIs + timeline line chart + outcome donut + remediation matrix + quick actions + recent activity + test cards + saved-results table with search/pager/row details), `frontend/static/tool/tool.js` (full rewrite; SVG charts via createElementNS, tooltip, keyboard on chart, `setupScanner`/`setupDashboard` kept, no innerHTML), `tool.css` (full rewrite). Status tones now `issue/pass/warn/error` (old `neutral` still styled).
+   - Kept test hooks: `data-config-url`, `data-run-all`, `#test-card-template`, export links `/api/v1/export.json|csv`, `setupScanner` in tool.js, report `class="comparison"` ×5, "Inputs (passwords masked)".
+   - **LEFT, in order:**
+     1. `tool/report.html`: wrap the header in `.report-hero` (+ `.eyebrow`), add a server-rendered `.scorecard` table (V1–V5 × vulnerable/fixed + verdict), and map the macro's INCONCLUSIVE→`warn` and ERROR→`error`. Don't add any other element whose class is exactly `comparison`.
+     2. Simplify the hacky `.sidebar__nav a[aria-current]` selector in tool.css: JS `is-active` should win on index.
+     3. Restyle the portal (`portal_vulnerable/*.html` + `portal.css`), then copy to `portal_fixed/` (must stay diff-identical). Markers must stay byte-exact per API_SPEC §3. Templates never re-check access or escaping. No route/backend changes.
+     4. Restart the tool on :5001, because the templates are cached (debug off).
+     5. Run the scratch checks: `e2e_tool.py`, `e2e_portals.py` and `verify_int/*`.
+     6. Do a Playwright visual check of `/`, `/report` and the portal pages, then Run All.
+     7. Relaunch the documentation agent (see 5).
+5. **Documentation agent RELAUNCHED on the final UI (2026-11-28, running).** Also writes `submission/HOW_IT_WORKS.md` (user asked for a simple-English guide to how the website works). It backs up `backend/pentest_tool/results/runs.json` (45 old ERROR rows) to `submission/captures/runs-before-cleanup.json`, clears the store, and does real Run All on both builds. Servers now: vulnerable portal :5000 (bg bi0o7336m), tool :5001 (bg b72ald3it); the agent may restart :5000 when switching builds. Original spec:
+   **Documentation agent (user request).** It writes only to `submission/`: SUBMISSION_README.md, EVIDENCE.md (§10 records), CHECKLIST.md (rubric), PROPOSED_CHANGES.md, plus screenshots/ and captures/ via Playwright. V1–V5 are shown before and after, with regressions and one network capture, cookies redacted. Tool verdicts are marked PENDING (checks are stubs).
+   - It was **stopped on the user's request**: re-run it AFTER the redesign so its screenshots show the new UI.
+   - `submission/screenshots/` holds 14 old-UI PNGs from the first run; delete them before relaunching.
+   - It must finish with the vulnerable portal running on :5000.
+6. **Servers now:** vulnerable portal :5000 (bg task bx0qo04m2), tool :5001 (bg task btjv7pubr, still serving the OLD cached templates; static files are fresh).
+7. Scratch E2E scripts: `scratchpad\e2e_portals.py` (36 checks, both builds) and `scratchpad\e2e_tool.py` (starts real portals on :5000, temp store). `serve_tool.py` runs the tool with a throwaway store.
 
 ## 3. Fixes applied after verification (all re-tested)
 

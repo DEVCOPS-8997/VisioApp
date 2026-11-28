@@ -8,20 +8,51 @@
     <script src="{{ url_for('static', filename='tool.js') }}" defer></script>
     {% block head %}{% endblock %}
 </head>
-<body>
+<body class="app">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="masthead">
-        <div class="shell masthead__inner">
-            <a class="wordmark" href="{{ request.script_root }}/">Visio<span>Scan</span></a>
-            <nav aria-label="Primary">
-                <a href="{{ request.script_root }}/"{% if request.path == "/" %} aria-current="page"{% endif %}>Results</a>
-                <a href="{{ request.script_root }}/report"{% if request.path == "/report" %} aria-current="page"{% endif %}>Remediation report</a>
-            </nav>
+    {% set root = request.script_root %}
+    {% set on_index = request.path == "/" %}
+    <aside class="sidebar">
+        <a class="brand" href="{{ root }}/">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <path d="M16 2 4 7v8c0 7.3 5.1 13.4 12 15 6.9-1.6 12-7.7 12-15V7L16 2Z"/>
+                <path class="brand__tick" d="m10.5 16 4 4 7-8"/>
+            </svg>
+            <span class="brand__text">Visio<span>Scan</span><small>Web security lab</small></span>
+        </a>
+        <nav class="sidebar__nav" aria-label="Primary">
+            <a href="{{ root }}/#overview" data-nav="overview"{% if on_index %} aria-current="page"{% endif %}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>
+                Overview
+            </a>
+            <a href="{{ root }}/#scanner" data-nav="scanner">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v16l13-8z"/></svg>
+                Run tests
+            </a>
+            <a href="{{ root }}/#results" data-nav="results">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>
+                Saved results
+            </a>
+            <a href="{{ root }}/report"{% if request.path == "/report" %} aria-current="page"{% endif %}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>
+                Remediation report
+            </a>
+        </nav>
+        <div class="sidebar__card">
+            <p class="sidebar__label">Scope</p>
+            <p class="sidebar__target"><code>{{ target|default("http://127.0.0.1:5000", true) }}</code></p>
+            <ul class="sidebar__rules">
+                <li>Loopback target only</li>
+                <li>3 s timeout, no redirects</li>
+                <li>At most 8 requests per test</li>
+            </ul>
         </div>
-    </header>
-    <main class="shell" id="main-content" tabindex="-1">
-        {% block content %}{% endblock %}
-    </main>
+    </aside>
+    <div class="app-main">
+        <main id="main-content" tabindex="-1">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
     {% block scripts %}{% endblock %}
 </body>
 </html>

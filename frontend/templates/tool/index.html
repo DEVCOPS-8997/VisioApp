@@ -1,41 +1,192 @@
 {% extends "base.html" %}
 
-{% block title %}Results dashboard | VisioScan{% endblock %}
+{% block title %}Security overview | VisioScan{% endblock %}
 
 {% block content %}
-    {# Scan controls (A3). Forms are built by tool.js from GET /api/v1/config "fields"; nothing is hard-coded here. #}
-    <section class="scanner" data-config-url="{{ request.script_root }}/api/v1/config"
-             data-api-base="{{ request.script_root }}/api/v1" aria-labelledby="scanner-heading">
-        <header class="dashboard-header">
-            <div>
-                <h1 id="scanner-heading">Run security tests</h1>
-                <dl class="scanner-target">
-                    <div><dt>Target</dt><dd data-scanner-target>{{ target|default("", true) }}</dd></div>
-                    <div><dt>Detected build</dt><dd><span class="build-pill" data-scanner-build>Checking…</span></dd></div>
-                </dl>
+{# Everything below is filled by tool.js from the VisioScan API: test definitions from GET /api/v1/config,
+   every number and chart from GET /api/v1/results. No sample data is ever shown. #}
+<div class="workspace" data-app
+     data-config-url="{{ request.script_root }}/api/v1/config"
+     data-api-base="{{ request.script_root }}/api/v1"
+     data-results-url="{{ request.script_root }}/api/v1/results">
+
+    <section class="hero" id="overview" aria-labelledby="overview-heading">
+        <div class="hero__text">
+            <p class="eyebrow">Security overview</p>
+            <h1 id="overview-heading">How secure is the lab portal right now?</h1>
+            <p class="hero__lead">Every figure here comes from saved VisioScan runs. Run the five tests against each build, then compare.</p>
+            <dl class="hero__facts">
+                <div><dt>Target</dt><dd data-scanner-target>{{ target|default("", true) }}</dd></div>
+                <div><dt>Detected build</dt><dd><span class="build-pill" data-scanner-build>Checking…</span></dd></div>
+                <div><dt>Last run</dt><dd data-last-run>No runs yet</dd></div>
+            </dl>
+        </div>
+        <div class="hero__actions">
+            <button class="tool-button tool-button--light" type="button" data-run-all data-run-control hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v16l13-8z"/></svg>
+                Run all tests
+            </button>
+            <button class="tool-button tool-button--ghost" type="button" data-detect-build data-run-control hidden>Re-check build</button>
+        </div>
+        <p id="scanner-status" class="hero__status" role="status" aria-live="polite"></p>
+        <noscript><p class="hero__status">JavaScript is required to run tests and load results.</p></noscript>
+    </section>
+
+    <dl class="kpis" aria-label="Key figures from saved results" data-kpis>
+        <div class="kpi kpi--blue">
+            <dt>Saved runs</dt>
+            <dd class="kpi__value" data-kpi="total">—</dd>
+            <dd class="kpi__note" data-kpi-note="total">Waiting for results</dd>
+            <svg class="kpi__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/></svg>
+        </div>
+        <div class="kpi kpi--red">
+            <dt>Open findings</dt>
+            <dd class="kpi__value" data-kpi="open">—</dd>
+            <dd class="kpi__note" data-kpi-note="open">Vulnerable build, latest run per test</dd>
+            <svg class="kpi__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17v.5"/></svg>
+        </div>
+        <div class="kpi kpi--green">
+            <dt>Fixed build cleared</dt>
+            <dd class="kpi__value" data-kpi="cleared">—</dd>
+            <dd class="kpi__note">
+                <span class="meter" aria-hidden="true"><span class="meter__fill" data-kpi-meter></span></span>
+                <span data-kpi-note="cleared">Latest run per test</span>
+            </dd>
+            <svg class="kpi__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 4.4 3.4 8.1 8 9 4.6-.9 8-4.6 8-9V6l-8-3zM8.5 12l2.5 2.5 4.5-5"/></svg>
+        </div>
+        <div class="kpi kpi--violet">
+            <dt>Average test time</dt>
+            <dd class="kpi__value" data-kpi="speed">—</dd>
+            <dd class="kpi__note" data-kpi-note="speed">Per test run</dd>
+            <svg class="kpi__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M9.5 2h5"/></svg>
+        </div>
+    </dl>
+
+    <div class="grid grid--wide-left">
+        <section class="card" aria-labelledby="timeline-heading">
+            <header class="card__header">
+                <div>
+                    <h2 id="timeline-heading">Test activity</h2>
+                    <p class="card__sub" data-timeline-caption>Runs over time</p>
+                </div>
+                <div class="segmented" role="group" aria-label="Chart measure">
+                    <button type="button" data-timeline-mode="runs" aria-pressed="true">Runs</button>
+                    <button type="button" data-timeline-mode="duration" aria-pressed="false">Avg time</button>
+                </div>
+            </header>
+            <div class="chart" data-timeline>
+                <p class="chart__empty">No saved runs yet. Run a test to start the timeline.</p>
             </div>
-            <div class="dashboard-actions">
-                <button class="tool-button" type="button" data-detect-build hidden>Re-check build</button>
-                <button class="tool-button tool-button--primary" type="button" data-run-all hidden>Run all tests</button>
+            <details class="chart-table">
+                <summary>Show chart data as a table</summary>
+                <table data-timeline-table>
+                    <thead><tr><th scope="col">Period</th><th scope="col">Runs</th><th scope="col">Vulnerable</th><th scope="col">Not vulnerable</th><th scope="col">Review</th><th scope="col">Avg time</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </details>
+        </section>
+
+        <section class="card" aria-labelledby="status-heading">
+            <header class="card__header">
+                <div>
+                    <h2 id="status-heading">Outcomes</h2>
+                    <p class="card__sub">Share of saved runs by result</p>
+                </div>
+            </header>
+            <div class="segmented segmented--full" role="group" aria-label="Build shown in the outcome chart">
+                <button type="button" data-donut-build="all" aria-pressed="true">All</button>
+                <button type="button" data-donut-build="vulnerable" aria-pressed="false">Vulnerable</button>
+                <button type="button" data-donut-build="fixed" aria-pressed="false">Fixed</button>
+            </div>
+            <div class="donut" data-donut>
+                <div class="donut__figure" data-donut-figure></div>
+                <ul class="donut__legend" data-donut-legend aria-label="Outcome counts"></ul>
+            </div>
+        </section>
+    </div>
+
+    <div class="grid grid--wide-left">
+        <section class="card" aria-labelledby="matrix-heading">
+            <header class="card__header">
+                <div>
+                    <h2 id="matrix-heading">Remediation matrix</h2>
+                    <p class="card__sub" data-matrix-caption>Latest result for each test on each build</p>
+                </div>
+                <a class="tool-button tool-button--small" href="{{ request.script_root }}/report">Full report <span aria-hidden="true">→</span></a>
+            </header>
+            <div class="matrix-progress" data-matrix-progress hidden>
+                <span class="meter meter--wide" aria-hidden="true"><span class="meter__fill" data-matrix-meter></span></span>
+                <span data-matrix-summary></span>
+            </div>
+            <div class="table-scroll" role="region" aria-labelledby="matrix-heading" tabindex="0">
+                <table class="matrix" data-matrix>
+                    <thead>
+                        <tr><th scope="col">Test</th><th scope="col">Vulnerable build</th><th scope="col">Fixed build</th><th scope="col">Verdict</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="stack">
+            <section class="card" aria-labelledby="actions-heading">
+                <header class="card__header"><h2 id="actions-heading">Quick actions</h2></header>
+                <div class="quick-actions">
+                    <button type="button" class="quick-action quick-action--blue" data-quick="run-all" data-run-control>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v16l13-8z"/></svg>
+                        Run all tests
+                    </button>
+                    <a class="quick-action quick-action--violet" href="#scanner">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7M17 15l3 3-3 3"/></svg>
+                        Run one test
+                    </a>
+                    <a class="quick-action quick-action--green" href="{{ request.script_root }}/report">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+                        Open report
+                    </a>
+                    <a class="quick-action quick-action--amber" href="{{ request.script_root }}/api/v1/export.json" download>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+                        Export JSON
+                    </a>
+                </div>
+            </section>
+            <section class="card" aria-labelledby="activity-heading">
+                <header class="card__header">
+                    <h2 id="activity-heading">Recent activity</h2>
+                    <a class="card__link" href="#results">View all <span aria-hidden="true">→</span></a>
+                </header>
+                <ol class="activity-list"></ol>
+                <p class="activity-empty muted">No saved activity yet.</p>
+            </section>
+        </div>
+    </div>
+
+    <section class="section" id="scanner" aria-labelledby="scanner-heading">
+        <header class="section__header">
+            <div>
+                <h2 id="scanner-heading">Run security tests</h2>
+                <p class="muted">Each test sends a fresh, bounded session to the target. Change an input, then select Run.</p>
             </div>
         </header>
-        <p id="scanner-status" class="muted results-feedback" role="status" aria-live="polite"></p>
-        <noscript><p class="results-feedback">JavaScript is required to run tests.</p></noscript>
         <div class="test-grid" data-test-list></div>
         <template id="test-card-template">
-            <article class="test-card results-panel">
+            <article class="test-card card">
                 <header class="test-card__header">
-                    <h2><span class="results-test-id" data-test-id></span> <span data-test-name></span></h2>
-                    <p class="muted test-card__route"><code data-test-route></code></p>
+                    <span class="test-card__id" data-test-id></span>
+                    <div>
+                        <h3 data-test-name></h3>
+                        <p class="test-card__route"><code data-test-route></code></p>
+                    </div>
+                    <span class="test-card__latest" data-test-latest></span>
                 </header>
-                <p class="test-card__expected"><strong>Expected secure behaviour:</strong> <span data-test-expected></span></p>
+                <p class="test-card__expected"><strong>Secure behaviour:</strong> <span data-test-expected></span></p>
                 <form class="test-form" novalidate>
                     <div class="test-fields" data-test-fields></div>
                     <p class="form-error" data-form-error role="alert" hidden></p>
-                    <button class="tool-button tool-button--primary" type="submit" data-run-test></button>
+                    <button class="tool-button tool-button--primary" type="submit" data-run-test data-run-control></button>
                 </form>
                 <section class="test-result" data-test-result aria-live="polite" hidden>
-                    <h3 class="visually-hidden">Latest result</h3>
+                    <h4 class="visually-hidden">Latest result</h4>
                     <div class="result-meta" data-result-meta></div>
                     <dl class="result-details" data-result-details></dl>
                 </section>
@@ -43,119 +194,79 @@
         </template>
     </section>
 
-    <section class="dashboard" data-results-url="{{ request.script_root }}/api/v1/results" aria-labelledby="dashboard-heading">
-        <header class="dashboard-header">
-            <h2 id="dashboard-heading" class="dashboard-title">Results dashboard</h2>
-            <div class="dashboard-actions">
-                <button class="tool-button" type="button" data-reload-results hidden>Refresh</button>
-                <a class="tool-button dashboard-report-link" href="{{ request.script_root }}/report">Comparison report <span aria-hidden="true">↗</span></a>
-            </div>
-        </header>
-        <dl class="dashboard-summary" aria-label="Saved results overview" data-results-summary hidden>
-            <div>
-                <dt>Saved results <span class="metric-icon metric-icon--blue" aria-hidden="true">▤</span></dt>
-                <dd data-summary-total></dd>
-            </div>
-            <div>
-                <dt>Checks reviewed <span class="metric-icon metric-icon--violet" aria-hidden="true">≡</span></dt>
-                <dd data-summary-tests></dd>
-            </div>
-            <div>
-                <dt>Fixed checks cleared <span class="metric-icon metric-icon--green" aria-hidden="true">✓</span></dt>
-                <dd><span data-summary-fixed></span><small data-summary-fixed-caption></small></dd>
-            </div>
-            <div>
-                <dt>Inconclusive or error <span class="metric-icon metric-icon--amber" aria-hidden="true">!</span></dt>
-                <dd data-summary-unresolved></dd>
-            </div>
-        </dl>
-        <div class="dashboard-insights" data-dashboard-insights hidden>
-            <section class="results-panel" aria-labelledby="outcomes-heading">
-                <div class="insight-heading">
-                    <h2 id="outcomes-heading">Outcomes by build</h2>
+    <section class="section" id="results" aria-labelledby="saved-results-heading">
+        <div class="card">
+            <header class="card__header card__header--wrap">
+                <div>
+                    <h2 id="saved-results-heading">Saved results</h2>
+                    <p id="results-status" class="card__sub" role="status"></p>
                 </div>
-                <div class="outcomes-chart">
-                    <ul class="chart-legend" aria-label="Outcome categories">
-                        <li class="outcome--issue">Vulnerable</li>
-                        <li class="outcome--pass">Not vulnerable</li>
-                        <li class="outcome--neutral">Review or unknown</li>
-                    </ul>
-                    <dl class="outcome-groups">
-                        {% for key, label in (("vulnerable", "Vulnerable build"), ("fixed", "Fixed build"), ("unclassified", "Unclassified")) %}
-                            <div data-build-outcomes="{{ key }}">
-                                <dt>{{ label }}</dt>
-                                <dd>
-                                    <div class="outcome-track" aria-hidden="true">
-                                        <span class="outcome-segment outcome--issue"></span>
-                                        <span class="outcome-segment outcome--pass"></span>
-                                        <span class="outcome-segment outcome--neutral"></span>
-                                    </div>
-                                    <span class="outcome-total" data-outcome-total aria-hidden="true"></span>
-                                    <span class="outcome-description" data-outcome-description></span>
-                                </dd>
-                            </div>
-                        {% endfor %}
-                    </dl>
+                <div class="dashboard-actions">
+                    <button class="tool-button tool-button--small" type="button" data-reload-results hidden>Refresh</button>
                 </div>
-            </section>
-            <section class="results-panel activity-panel" aria-labelledby="activity-heading">
-                <div class="insight-heading">
-                    <h2 id="activity-heading">Recent activity</h2>
+            </header>
+            <div class="results-toolbar" data-results-controls hidden>
+                <div class="results-filter results-filter--search">
+                    <label for="results-search">Search</label>
+                    <input id="results-search" type="search" placeholder="Test, name or observation" autocomplete="off">
                 </div>
-                <ol class="activity-list"></ol>
-                <p class="activity-empty muted" hidden>No saved activity yet.</p>
-            </section>
-        </div>
-        <section class="results-panel" aria-labelledby="saved-results-heading">
-            <div class="results-panel__header">
-                <h2 id="saved-results-heading">Saved results</h2>
-                <div class="results-toolbar" data-results-controls hidden>
-                    <div class="results-filter">
-                        <label for="build-filter">Build</label>
-                        <select id="build-filter">
-                            <option value="all">All builds</option>
-                            <option value="vulnerable">Vulnerable</option>
-                            <option value="fixed">Fixed</option>
-                            <option value="unclassified">Unclassified</option>
-                        </select>
-                    </div>
-                    <div class="results-filter">
-                        <label for="status-filter">Status</label>
-                        <select id="status-filter">
-                            <option value="all">All statuses</option>
-                            <option value="VULNERABLE">Vulnerable</option>
-                            <option value="NOT_VULNERABLE">Not vulnerable</option>
-                            <option value="INCONCLUSIVE">Inconclusive</option>
-                            <option value="ERROR">Error</option>
-                        </select>
-                    </div>
+                <div class="results-filter">
+                    <label for="build-filter">Build</label>
+                    <select id="build-filter">
+                        <option value="all">All builds</option>
+                        <option value="vulnerable">Vulnerable</option>
+                        <option value="fixed">Fixed</option>
+                        <option value="unclassified">Unclassified</option>
+                    </select>
                 </div>
-                <p id="results-status" class="muted results-feedback" role="status"></p>
-                <noscript><p class="results-feedback">JavaScript is required to load saved results.</p></noscript>
+                <div class="results-filter">
+                    <label for="status-filter">Status</label>
+                    <select id="status-filter">
+                        <option value="all">All statuses</option>
+                        <option value="VULNERABLE">Vulnerable</option>
+                        <option value="NOT_VULNERABLE">Not vulnerable</option>
+                        <option value="INCONCLUSIVE">Inconclusive</option>
+                        <option value="ERROR">Error</option>
+                    </select>
+                </div>
             </div>
-            <div class="results-table" role="region" aria-label="Saved results table" tabindex="0" hidden>
+            <noscript><p class="results-feedback">JavaScript is required to load saved results.</p></noscript>
+            <div class="results-table table-scroll" role="region" aria-label="Saved results table" tabindex="0" hidden>
                 <table>
-                    <caption class="visually-hidden">Stored outcomes in newest-first order</caption>
+                    <caption class="visually-hidden">Saved outcomes, newest first</caption>
                     <thead>
                         <tr>
                             <th scope="col">Test</th>
                             <th scope="col">Build</th>
                             <th scope="col">Status</th>
+                            <th scope="col" class="num">Time</th>
+                            <th scope="col" class="num">Requests</th>
                             <th scope="col">Recorded</th>
+                            <th scope="col"><span class="visually-hidden">Details</span></th>
                         </tr>
                     </thead>
                     <tbody></tbody>
                 </table>
             </div>
-            <div class="results-exports" role="group" aria-label="Download displayed summary" data-results-exports hidden>
-                <button class="tool-button" type="button" data-export-summary="json">Download summary JSON</button>
-                <button class="tool-button" type="button" data-export-summary="csv">Download summary CSV</button>
+            <div class="pager" data-pager hidden>
+                <p class="muted" data-pager-info></p>
+                <div class="pager__buttons">
+                    <button class="tool-button tool-button--small" type="button" data-page="prev">Previous</button>
+                    <button class="tool-button tool-button--small" type="button" data-page="next">Next</button>
+                </div>
             </div>
-            <div class="results-exports" role="group" aria-label="Full exports and storage">
-                <a class="tool-button" href="{{ request.script_root }}/api/v1/export.json" download>Export all results (JSON)</a>
-                <a class="tool-button" href="{{ request.script_root }}/api/v1/export.csv" download>Export all results (CSV)</a>
-                <button class="tool-button tool-button--danger" type="button" data-clear-results hidden>Clear saved results</button>
+            <div class="results-exports" role="group" aria-label="Downloads and storage">
+                <span class="results-exports__group" data-results-exports hidden>
+                    <button class="tool-button tool-button--small" type="button" data-export-summary="json">Filtered summary (JSON)</button>
+                    <button class="tool-button tool-button--small" type="button" data-export-summary="csv">Filtered summary (CSV)</button>
+                </span>
+                <a class="tool-button tool-button--small" href="{{ request.script_root }}/api/v1/export.json" download>Export all results (JSON)</a>
+                <a class="tool-button tool-button--small" href="{{ request.script_root }}/api/v1/export.csv" download>Export all results (CSV)</a>
+                <button class="tool-button tool-button--small tool-button--danger" type="button" data-clear-results hidden>Clear saved results</button>
             </div>
-        </section>
+        </div>
     </section>
+
+    <div class="tooltip" data-tooltip role="presentation" hidden></div>
+</div>
 {% endblock %}

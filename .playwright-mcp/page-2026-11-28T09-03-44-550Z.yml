@@ -1,0 +1,417 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary [ref=f1e3]:
+    - link "Visio Scan Web security lab" [ref=f1e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f1e8]:
+        - text: Visio
+        - generic [ref=f1e9]: Scan
+        - generic [ref=f1e10]: Web security lab
+    - navigation "Primary" [ref=f1e11]:
+      - link "Overview" [ref=f1e12] [cursor=pointer]:
+        - /url: /#overview
+      - link "Run tests" [ref=f1e15] [cursor=pointer]:
+        - /url: /#scanner
+      - link "Saved results" [ref=f1e18] [cursor=pointer]:
+        - /url: /#results
+      - link "Remediation report" [ref=f1e21] [cursor=pointer]:
+        - /url: /report
+    - generic [ref=f1e24]:
+      - paragraph [ref=f1e25]: Scope
+      - paragraph [ref=f1e26]:
+        - code [ref=f1e27]: http://127.0.0.1:5000
+      - list [ref=f1e28]:
+        - listitem [ref=f1e29]: Loopback target only
+        - listitem [ref=f1e30]: 3 s timeout, no redirects
+        - listitem [ref=f1e31]: At most 8 requests per test
+  - main [ref=f1e33]:
+    - generic [ref=f1e34]:
+      - paragraph [ref=f1e35]: VisioScan · before and after
+      - generic [ref=f1e36]:
+        - heading "Remediation report" [level=1] [ref=f1e37]
+        - button "Print report" [ref=f1e38] [cursor=pointer]
+      - generic [ref=f1e39]:
+        - generic [ref=f1e40]:
+          - term [ref=f1e41]: Target
+          - definition [ref=f1e42]: http://127.0.0.1:5000
+        - generic [ref=f1e43]:
+          - term [ref=f1e44]: Generated
+          - definition [ref=f1e45]:
+            - time [ref=f1e46]: 2026-11-28T14:03:44+05:00
+    - generic "Stored results by build" [ref=f1e47]:
+      - generic [ref=f1e48]:
+        - term [ref=f1e49]: Vulnerable build results
+        - definition [ref=f1e50]: "0"
+      - generic [ref=f1e51]:
+        - term [ref=f1e52]: Fixed build results
+        - definition [ref=f1e53]: "0"
+      - generic [ref=f1e54]:
+        - term [ref=f1e55]: Unclassified results
+        - definition [ref=f1e56]: "45"
+    - region "Build comparison" [ref=f1e57]:
+      - heading "Build comparison" [level=2] [ref=f1e58]
+      - paragraph [ref=f1e59]: No results from either build are available to compare.
+    - region "Unclassified results" [ref=f1e60]:
+      - heading "Unclassified results" [level=2] [ref=f1e61]
+      - list [ref=f1e62]:
+        - listitem [ref=f1e63]:
+          - generic [ref=f1e64]:
+            - strong [ref=f1e65]: V5 Reflected XSS
+            - generic [ref=f1e66]: "! Error"
+          - paragraph [ref=f1e67]:
+            - text: Unreachable ·
+            - time [ref=f1e68]: 2026-11-28T12:29:24+05:00
+          - paragraph [ref=f1e69]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e70]:
+          - generic [ref=f1e71]:
+            - strong [ref=f1e72]: V4 IDOR / broken access control
+            - generic [ref=f1e73]: "! Error"
+          - paragraph [ref=f1e74]:
+            - text: Unreachable ·
+            - time [ref=f1e75]: 2026-11-28T12:29:24+05:00
+          - paragraph [ref=f1e76]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e77]:
+          - generic [ref=f1e78]:
+            - strong [ref=f1e79]: V3 Privilege escalation
+            - generic [ref=f1e80]: "! Error"
+          - paragraph [ref=f1e81]:
+            - text: Unreachable ·
+            - time [ref=f1e82]: 2026-11-28T12:29:24+05:00
+          - paragraph [ref=f1e83]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e84]:
+          - generic [ref=f1e85]:
+            - strong [ref=f1e86]: V2 Authentication bypass
+            - generic [ref=f1e87]: "! Error"
+          - paragraph [ref=f1e88]:
+            - text: Unreachable ·
+            - time [ref=f1e89]: 2026-11-28T12:29:24+05:00
+          - paragraph [ref=f1e90]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e91]:
+          - generic [ref=f1e92]:
+            - strong [ref=f1e93]: V1 SQL injection
+            - generic [ref=f1e94]: "! Error"
+          - paragraph [ref=f1e95]:
+            - text: Unreachable ·
+            - time [ref=f1e96]: 2026-11-28T12:29:24+05:00
+          - paragraph [ref=f1e97]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e98]:
+          - generic [ref=f1e99]:
+            - strong [ref=f1e100]: V5 Reflected XSS
+            - generic [ref=f1e101]: "! Error"
+          - paragraph [ref=f1e102]:
+            - text: Unreachable ·
+            - time [ref=f1e103]: 2026-11-28T12:29:22+05:00
+          - paragraph [ref=f1e104]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e105]:
+          - generic [ref=f1e106]:
+            - strong [ref=f1e107]: V4 IDOR / broken access control
+            - generic [ref=f1e108]: "! Error"
+          - paragraph [ref=f1e109]:
+            - text: Unreachable ·
+            - time [ref=f1e110]: 2026-11-28T12:29:22+05:00
+          - paragraph [ref=f1e111]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e112]:
+          - generic [ref=f1e113]:
+            - strong [ref=f1e114]: V3 Privilege escalation
+            - generic [ref=f1e115]: "! Error"
+          - paragraph [ref=f1e116]:
+            - text: Unreachable ·
+            - time [ref=f1e117]: 2026-11-28T12:29:22+05:00
+          - paragraph [ref=f1e118]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e119]:
+          - generic [ref=f1e120]:
+            - strong [ref=f1e121]: V2 Authentication bypass
+            - generic [ref=f1e122]: "! Error"
+          - paragraph [ref=f1e123]:
+            - text: Unreachable ·
+            - time [ref=f1e124]: 2026-11-28T12:29:22+05:00
+          - paragraph [ref=f1e125]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e126]:
+          - generic [ref=f1e127]:
+            - strong [ref=f1e128]: V1 SQL injection
+            - generic [ref=f1e129]: "! Error"
+          - paragraph [ref=f1e130]:
+            - text: Unreachable ·
+            - time [ref=f1e131]: 2026-11-28T12:29:22+05:00
+          - paragraph [ref=f1e132]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e133]:
+          - generic [ref=f1e134]:
+            - strong [ref=f1e135]: V5 Reflected XSS
+            - generic [ref=f1e136]: "! Error"
+          - paragraph [ref=f1e137]:
+            - text: Unreachable ·
+            - time [ref=f1e138]: 2026-11-28T12:29:20+05:00
+          - paragraph [ref=f1e139]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e140]:
+          - generic [ref=f1e141]:
+            - strong [ref=f1e142]: V4 IDOR / broken access control
+            - generic [ref=f1e143]: "! Error"
+          - paragraph [ref=f1e144]:
+            - text: Unreachable ·
+            - time [ref=f1e145]: 2026-11-28T12:29:20+05:00
+          - paragraph [ref=f1e146]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e147]:
+          - generic [ref=f1e148]:
+            - strong [ref=f1e149]: V3 Privilege escalation
+            - generic [ref=f1e150]: "! Error"
+          - paragraph [ref=f1e151]:
+            - text: Unreachable ·
+            - time [ref=f1e152]: 2026-11-28T12:29:20+05:00
+          - paragraph [ref=f1e153]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e154]:
+          - generic [ref=f1e155]:
+            - strong [ref=f1e156]: V2 Authentication bypass
+            - generic [ref=f1e157]: "! Error"
+          - paragraph [ref=f1e158]:
+            - text: Unreachable ·
+            - time [ref=f1e159]: 2026-11-28T12:29:19+05:00
+          - paragraph [ref=f1e160]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e161]:
+          - generic [ref=f1e162]:
+            - strong [ref=f1e163]: V1 SQL injection
+            - generic [ref=f1e164]: "! Error"
+          - paragraph [ref=f1e165]:
+            - text: Unreachable ·
+            - time [ref=f1e166]: 2026-11-28T12:29:19+05:00
+          - paragraph [ref=f1e167]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e168]:
+          - generic [ref=f1e169]:
+            - strong [ref=f1e170]: V5 Reflected XSS
+            - generic [ref=f1e171]: "! Error"
+          - paragraph [ref=f1e172]:
+            - text: Unreachable ·
+            - time [ref=f1e173]: 2026-11-28T12:29:00+05:00
+          - paragraph [ref=f1e174]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e175]:
+          - generic [ref=f1e176]:
+            - strong [ref=f1e177]: V4 IDOR / broken access control
+            - generic [ref=f1e178]: "! Error"
+          - paragraph [ref=f1e179]:
+            - text: Unreachable ·
+            - time [ref=f1e180]: 2026-11-28T12:29:00+05:00
+          - paragraph [ref=f1e181]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e182]:
+          - generic [ref=f1e183]:
+            - strong [ref=f1e184]: V3 Privilege escalation
+            - generic [ref=f1e185]: "! Error"
+          - paragraph [ref=f1e186]:
+            - text: Unreachable ·
+            - time [ref=f1e187]: 2026-11-28T12:29:00+05:00
+          - paragraph [ref=f1e188]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e189]:
+          - generic [ref=f1e190]:
+            - strong [ref=f1e191]: V2 Authentication bypass
+            - generic [ref=f1e192]: "! Error"
+          - paragraph [ref=f1e193]:
+            - text: Unreachable ·
+            - time [ref=f1e194]: 2026-11-28T12:29:00+05:00
+          - paragraph [ref=f1e195]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e196]:
+          - generic [ref=f1e197]:
+            - strong [ref=f1e198]: V1 SQL injection
+            - generic [ref=f1e199]: "! Error"
+          - paragraph [ref=f1e200]:
+            - text: Unreachable ·
+            - time [ref=f1e201]: 2026-11-28T12:29:00+05:00
+          - paragraph [ref=f1e202]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e203]:
+          - generic [ref=f1e204]:
+            - strong [ref=f1e205]: V5 Reflected XSS
+            - generic [ref=f1e206]: "! Error"
+          - paragraph [ref=f1e207]:
+            - text: Unreachable ·
+            - time [ref=f1e208]: 2026-11-28T12:28:58+05:00
+          - paragraph [ref=f1e209]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e210]:
+          - generic [ref=f1e211]:
+            - strong [ref=f1e212]: V4 IDOR / broken access control
+            - generic [ref=f1e213]: "! Error"
+          - paragraph [ref=f1e214]:
+            - text: Unreachable ·
+            - time [ref=f1e215]: 2026-11-28T12:28:58+05:00
+          - paragraph [ref=f1e216]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e217]:
+          - generic [ref=f1e218]:
+            - strong [ref=f1e219]: V3 Privilege escalation
+            - generic [ref=f1e220]: "! Error"
+          - paragraph [ref=f1e221]:
+            - text: Unreachable ·
+            - time [ref=f1e222]: 2026-11-28T12:28:58+05:00
+          - paragraph [ref=f1e223]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e224]:
+          - generic [ref=f1e225]:
+            - strong [ref=f1e226]: V2 Authentication bypass
+            - generic [ref=f1e227]: "! Error"
+          - paragraph [ref=f1e228]:
+            - text: Unreachable ·
+            - time [ref=f1e229]: 2026-11-28T12:28:58+05:00
+          - paragraph [ref=f1e230]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e231]:
+          - generic [ref=f1e232]:
+            - strong [ref=f1e233]: V1 SQL injection
+            - generic [ref=f1e234]: "! Error"
+          - paragraph [ref=f1e235]:
+            - text: Unreachable ·
+            - time [ref=f1e236]: 2026-11-28T12:28:58+05:00
+          - paragraph [ref=f1e237]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e238]:
+          - generic [ref=f1e239]:
+            - strong [ref=f1e240]: V5 Reflected XSS
+            - generic [ref=f1e241]: "! Error"
+          - paragraph [ref=f1e242]:
+            - text: Unreachable ·
+            - time [ref=f1e243]: 2026-11-28T12:28:56+05:00
+          - paragraph [ref=f1e244]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e245]:
+          - generic [ref=f1e246]:
+            - strong [ref=f1e247]: V4 IDOR / broken access control
+            - generic [ref=f1e248]: "! Error"
+          - paragraph [ref=f1e249]:
+            - text: Unreachable ·
+            - time [ref=f1e250]: 2026-11-28T12:28:56+05:00
+          - paragraph [ref=f1e251]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e252]:
+          - generic [ref=f1e253]:
+            - strong [ref=f1e254]: V3 Privilege escalation
+            - generic [ref=f1e255]: "! Error"
+          - paragraph [ref=f1e256]:
+            - text: Unreachable ·
+            - time [ref=f1e257]: 2026-11-28T12:28:56+05:00
+          - paragraph [ref=f1e258]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e259]:
+          - generic [ref=f1e260]:
+            - strong [ref=f1e261]: V2 Authentication bypass
+            - generic [ref=f1e262]: "! Error"
+          - paragraph [ref=f1e263]:
+            - text: Unreachable ·
+            - time [ref=f1e264]: 2026-11-28T12:28:56+05:00
+          - paragraph [ref=f1e265]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e266]:
+          - generic [ref=f1e267]:
+            - strong [ref=f1e268]: V1 SQL injection
+            - generic [ref=f1e269]: "! Error"
+          - paragraph [ref=f1e270]:
+            - text: Unreachable ·
+            - time [ref=f1e271]: 2026-11-28T12:28:56+05:00
+          - paragraph [ref=f1e272]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e273]:
+          - generic [ref=f1e274]:
+            - strong [ref=f1e275]: V5 Reflected XSS
+            - generic [ref=f1e276]: "! Error"
+          - paragraph [ref=f1e277]:
+            - text: Unreachable ·
+            - time [ref=f1e278]: 2026-11-28T12:28:12+05:00
+          - paragraph [ref=f1e279]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e280]:
+          - generic [ref=f1e281]:
+            - strong [ref=f1e282]: V4 IDOR / broken access control
+            - generic [ref=f1e283]: "! Error"
+          - paragraph [ref=f1e284]:
+            - text: Unreachable ·
+            - time [ref=f1e285]: 2026-11-28T12:28:12+05:00
+          - paragraph [ref=f1e286]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e287]:
+          - generic [ref=f1e288]:
+            - strong [ref=f1e289]: V3 Privilege escalation
+            - generic [ref=f1e290]: "! Error"
+          - paragraph [ref=f1e291]:
+            - text: Unreachable ·
+            - time [ref=f1e292]: 2026-11-28T12:28:12+05:00
+          - paragraph [ref=f1e293]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e294]:
+          - generic [ref=f1e295]:
+            - strong [ref=f1e296]: V2 Authentication bypass
+            - generic [ref=f1e297]: "! Error"
+          - paragraph [ref=f1e298]:
+            - text: Unreachable ·
+            - time [ref=f1e299]: 2026-11-28T12:28:12+05:00
+          - paragraph [ref=f1e300]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e301]:
+          - generic [ref=f1e302]:
+            - strong [ref=f1e303]: V1 SQL injection
+            - generic [ref=f1e304]: "! Error"
+          - paragraph [ref=f1e305]:
+            - text: Unreachable ·
+            - time [ref=f1e306]: 2026-11-28T12:28:12+05:00
+          - paragraph [ref=f1e307]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e308]:
+          - generic [ref=f1e309]:
+            - strong [ref=f1e310]: V5 Reflected XSS
+            - generic [ref=f1e311]: "! Error"
+          - paragraph [ref=f1e312]:
+            - text: Unreachable ·
+            - time [ref=f1e313]: 2026-11-28T12:28:10+05:00
+          - paragraph [ref=f1e314]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e315]:
+          - generic [ref=f1e316]:
+            - strong [ref=f1e317]: V4 IDOR / broken access control
+            - generic [ref=f1e318]: "! Error"
+          - paragraph [ref=f1e319]:
+            - text: Unreachable ·
+            - time [ref=f1e320]: 2026-11-28T12:28:10+05:00
+          - paragraph [ref=f1e321]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e322]:
+          - generic [ref=f1e323]:
+            - strong [ref=f1e324]: V3 Privilege escalation
+            - generic [ref=f1e325]: "! Error"
+          - paragraph [ref=f1e326]:
+            - text: Unreachable ·
+            - time [ref=f1e327]: 2026-11-28T12:28:10+05:00
+          - paragraph [ref=f1e328]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e329]:
+          - generic [ref=f1e330]:
+            - strong [ref=f1e331]: V2 Authentication bypass
+            - generic [ref=f1e332]: "! Error"
+          - paragraph [ref=f1e333]:
+            - text: Unreachable ·
+            - time [ref=f1e334]: 2026-11-28T12:28:10+05:00
+          - paragraph [ref=f1e335]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e336]:
+          - generic [ref=f1e337]:
+            - strong [ref=f1e338]: V1 SQL injection
+            - generic [ref=f1e339]: "! Error"
+          - paragraph [ref=f1e340]:
+            - text: Unreachable ·
+            - time [ref=f1e341]: 2026-11-28T12:28:10+05:00
+          - paragraph [ref=f1e342]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e343]:
+          - generic [ref=f1e344]:
+            - strong [ref=f1e345]: V5 Reflected XSS
+            - generic [ref=f1e346]: "! Error"
+          - paragraph [ref=f1e347]:
+            - text: Unreachable ·
+            - time [ref=f1e348]: 2026-11-28T12:28:08+05:00
+          - paragraph [ref=f1e349]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e350]:
+          - generic [ref=f1e351]:
+            - strong [ref=f1e352]: V4 IDOR / broken access control
+            - generic [ref=f1e353]: "! Error"
+          - paragraph [ref=f1e354]:
+            - text: Unreachable ·
+            - time [ref=f1e355]: 2026-11-28T12:28:08+05:00
+          - paragraph [ref=f1e356]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e357]:
+          - generic [ref=f1e358]:
+            - strong [ref=f1e359]: V3 Privilege escalation
+            - generic [ref=f1e360]: "! Error"
+          - paragraph [ref=f1e361]:
+            - text: Unreachable ·
+            - time [ref=f1e362]: 2026-11-28T12:28:08+05:00
+          - paragraph [ref=f1e363]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e364]:
+          - generic [ref=f1e365]:
+            - strong [ref=f1e366]: V2 Authentication bypass
+            - generic [ref=f1e367]: "! Error"
+          - paragraph [ref=f1e368]:
+            - text: Unreachable ·
+            - time [ref=f1e369]: 2026-11-28T12:28:08+05:00
+          - paragraph [ref=f1e370]: "Connection refused: is the portal running on :5000?"
+        - listitem [ref=f1e371]:
+          - generic [ref=f1e372]:
+            - strong [ref=f1e373]: V1 SQL injection
+            - generic [ref=f1e374]: "! Error"
+          - paragraph [ref=f1e375]:
+            - text: Unreachable ·
+            - time [ref=f1e376]: 2026-11-28T12:28:08+05:00
+          - paragraph [ref=f1e377]: "Connection refused: is the portal running on :5000?"

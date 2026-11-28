@@ -6,6 +6,7 @@ Claude works here as **Tayyab's senior backend / application-security engineer**
 
 - **Phase:** T1–T5 verified PASS. **Integration wave** (finishing Ahmed's frontend + T6) is tracked in **[INTEGRATION_PROGRESS.md](INTEGRATION_PROGRESS.md)** (todos I-1…I-16, verifier #4).
 - **Team status:** [TEAM_STATUS.md](TEAM_STATUS.md) (per member). **Overall vs the brief:** [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) (≈ 55/100 earnable now).
+- **In progress:** UI redesign of the tool + portal from reference images (real data only), then the submission-docs agent. Resume from [AGENT.md](AGENT.md) §2 items 4–6.
 - **Next:** Saif's checks V1–V5 → real Run All verdicts on both builds (M3/M5), then a PR to `main`.
 - Decisions Q-A…Q-E are in BACKEND_PROGRESS §3a.
 - **Branch for this work:** `tayyab/backend-database` (checked out). Never commit backend work straight to `main`.

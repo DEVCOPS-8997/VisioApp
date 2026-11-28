@@ -5,65 +5,84 @@
 {% block content %}
     {% if actor %}
         {% set display_name = actor.display_name|default(actor.username, true) %}
-        {% set role_name = "Administrator" if actor.role == "admin" else "Standard user" %}
-        <div class="portal-dashboard">
-            <header class="portal-dashboard__header">
-                <div>
-                    <h1>Dashboard</h1>
-                    <p>Welcome, {{ display_name }}</p>
-                    <div id="session-marker" data-user="{{ actor.username }}" data-role="{{ actor.role }}">LOGGED-IN</div>
-                </div>
-                <a class="button portal-dashboard__primary" href="{{ root }}/profile/{{ actor.id }}">View profile <span aria-hidden="true">↗</span></a>
-            </header>
-
-            <dl class="portal-metrics" aria-label="Account overview">
-                <div>
-                    <dt>Username <span class="portal-metric-icon" aria-hidden="true">@</span></dt>
-                    <dd>{{ actor.username }}</dd>
-                </div>
-                <div>
-                    <dt>Account role <span class="portal-metric-icon portal-metric-icon--violet" aria-hidden="true">◇</span></dt>
-                    <dd>{{ role_name }}</dd>
-                </div>
-                <div>
-                    <dt>Session <span class="portal-metric-icon portal-metric-icon--green" aria-hidden="true">✓</span></dt>
-                    <dd>Signed in</dd>
-                </div>
-                <div>
-                    <dt>Portal build <span class="portal-metric-icon portal-metric-icon--amber" aria-hidden="true">▤</span></dt>
-                    <dd>{{ portal_build|capitalize if portal_build else "Unspecified" }}</dd>
-                </div>
-            </dl>
-
-            <div class="portal-dashboard__panels">
-                <section class="portal-card" aria-labelledby="account-heading">
-                    <h2 id="account-heading">Account details</h2>
-                    <dl class="portal-account-details">
-                        <div><dt>Display name</dt><dd>{{ display_name }}</dd></div>
-                        <div><dt>Username</dt><dd>{{ actor.username }}</dd></div>
-                        {% if actor.email|default(none) %}<div><dt>Email</dt><dd>{{ actor.email }}</dd></div>{% endif %}
-                        <div><dt>Role</dt><dd>{{ role_name }}</dd></div>
-                    </dl>
-                </section>
-                <section class="portal-card" aria-labelledby="actions-heading">
-                    <h2 id="actions-heading">Quick actions</h2>
-                    <ul class="portal-quick-actions">
-                        <li><a href="{{ root }}/search"><span>Search the portal</span><span aria-hidden="true">→</span></a></li>
-                        {% if actor.role == "admin" %}
-                            <li><a href="{{ root }}/admin"><span>Open administration</span><span aria-hidden="true">→</span></a></li>
-                        {% endif %}
-                        <li>
-                            <form method="post" action="{{ root }}/logout">
-                                {% if form_token %}<input type="hidden" name="csrf_token" value="{{ form_token }}">{% endif %}
-                                <button type="submit"><span>Sign out</span><span aria-hidden="true">→</span></button>
-                            </form>
-                        </li>
-                    </ul>
-                </section>
+        {% set is_admin = actor.role == "admin" %}
+        {% set role_name = "Administrator" if is_admin else "Standard user" %}
+        <section class="welcome" aria-labelledby="welcome-heading">
+            <div>
+                <p class="eyebrow">Dashboard</p>
+                <h1 id="welcome-heading">Welcome, {{ display_name }}</h1>
+                <p>You are signed in to the Orbitline staff portal.</p>
+                <div id="session-marker" data-user="{{ actor.username }}" data-role="{{ actor.role }}">LOGGED-IN</div>
             </div>
+            <a class="button button--light" href="{{ root }}/profile/{{ actor.id }}">View profile <span aria-hidden="true">→</span></a>
+        </section>
+
+        <dl class="metrics" aria-label="Account overview">
+            <div class="metric">
+                <span class="metric__icon" aria-hidden="true">@</span>
+                <dt>Username</dt>
+                <dd>{{ actor.username }}</dd>
+            </div>
+            <div class="metric metric--violet">
+                <span class="metric__icon" aria-hidden="true">◇</span>
+                <dt>Account role</dt>
+                <dd>{{ role_name }}</dd>
+            </div>
+            <div class="metric metric--green">
+                <span class="metric__icon" aria-hidden="true">✓</span>
+                <dt>Session</dt>
+                <dd>Signed in</dd>
+            </div>
+            <div class="metric metric--amber">
+                <span class="metric__icon" aria-hidden="true">▤</span>
+                <dt>Portal build</dt>
+                <dd>{{ portal_build|capitalize if portal_build else "Unspecified" }}</dd>
+            </div>
+        </dl>
+
+        <div class="panels">
+            <section class="card" aria-labelledby="account-heading">
+                <h2 id="account-heading">Account details</h2>
+                <dl class="details">
+                    <div><dt>Display name</dt><dd>{{ display_name }}</dd></div>
+                    <div><dt>Username</dt><dd>{{ actor.username }}</dd></div>
+                    {% if actor.email|default(none) %}<div><dt>Email</dt><dd>{{ actor.email }}</dd></div>{% endif %}
+                    <div><dt>Role</dt><dd>{{ role_name }}</dd></div>
+                </dl>
+            </section>
+            <section class="card" aria-labelledby="access-heading">
+                <h2 id="access-heading">What you can open</h2>
+                <ul class="access-list">
+                    <li><span class="pill pill--yes">Yes</span> Dashboard</li>
+                    <li><span class="pill pill--yes">Yes</span> Your own profile</li>
+                    <li><span class="pill pill--yes">Yes</span> Portal search</li>
+                    <li>
+                        {% if is_admin %}<span class="pill pill--yes">Yes</span>{% else %}<span class="pill pill--no">No</span>{% endif %}
+                        Administration <small class="muted">(administrators only)</small>
+                    </li>
+                </ul>
+            </section>
+            <section class="card" aria-labelledby="actions-heading">
+                <h2 id="actions-heading">Quick actions</h2>
+                <ul class="quick-actions">
+                    <li><a href="{{ root }}/profile/{{ actor.id }}"><span>Open my profile</span><span aria-hidden="true">→</span></a></li>
+                    <li><a href="{{ root }}/search"><span>Search the portal</span><span aria-hidden="true">→</span></a></li>
+                    {% if is_admin %}
+                        <li><a href="{{ root }}/admin"><span>Open administration</span><span aria-hidden="true">→</span></a></li>
+                    {% endif %}
+                    <li>
+                        <form method="post" action="{{ root }}/logout">
+                            {% if form_token %}<input type="hidden" name="csrf_token" value="{{ form_token }}">{% endif %}
+                            <button type="submit"><span>Sign out</span><span aria-hidden="true">→</span></button>
+                        </form>
+                    </li>
+                </ul>
+            </section>
         </div>
     {% else %}
-        <h1>Sign in to see your dashboard</h1>
-        <a class="button" href="{{ root }}/login">Sign in</a>
+        <section class="card card--center">
+            <h1>Sign in to see your dashboard</h1>
+            <a class="button" href="{{ root }}/login">Sign in</a>
+        </section>
     {% endif %}
 {% endblock %}

@@ -6,11 +6,30 @@
     {% set labels = {
         "VULNERABLE": ("Vulnerable", "issue"),
         "NOT_VULNERABLE": ("Not vulnerable", "pass"),
-        "INCONCLUSIVE": ("Inconclusive", "neutral"),
-        "ERROR": ("Error", "neutral")
+        "INCONCLUSIVE": ("Inconclusive", "warn"),
+        "ERROR": ("Error", "error")
     } %}
-    {% set label, tone = labels.get(status, ("Unknown status", "neutral")) %}
+    {% set label, tone = labels.get(status, ("Unknown status", "error")) %}
     <span class="status status--{{ tone }}">{{ label }}</span>
+{% endmacro %}
+
+{% macro verdict(before, after) %}
+    {% set b = before.status if before else none %}
+    {% set a = after.status if after else none %}
+    {% if b == "VULNERABLE" and a == "NOT_VULNERABLE" %}
+        {% set text, tone = "Remediated", "pass" %}
+    {% elif a == "VULNERABLE" %}
+        {% set text, tone = "Fix not effective", "issue" %}
+    {% elif b == "VULNERABLE" and not a %}
+        {% set text, tone = "Flaw found: run on the fixed build", "warn" %}
+    {% elif not b and a %}
+        {% set text, tone = "Run on the vulnerable build", "warn" %}
+    {% elif b == "NOT_VULNERABLE" %}
+        {% set text, tone = "Flaw not shown on the vulnerable build", "warn" %}
+    {% else %}
+        {% set text, tone = "Needs review", "error" %}
+    {% endif %}
+    <span class="verdict verdict--{{ tone }}">{{ text }}</span>
 {% endmacro %}
 
 {% macro build_result(heading, result) %}
@@ -78,7 +97,8 @@
     {% set saved_results = results|default([], true) %}
     {% set comparable = saved_results|selectattr("build", "in", ("vulnerable", "fixed"))|list %}
     {% set unclassified = saved_results|rejectattr("build", "in", ("vulnerable", "fixed"))|list %}
-    <header class="report-header">
+    <header class="report-hero">
+        <p class="eyebrow">VisioScan · before and after</p>
         <div class="report-title-row">
             <h1>Remediation report</h1>
             <button class="tool-button print-action" type="button" data-print-report hidden>Print report</button>
@@ -115,6 +135,32 @@
             <dd>{{ unclassified|length }}</dd>
         </div>
     </dl>
+
+    {% if comparable %}
+        <section class="report-section" aria-labelledby="scorecard-heading">
+            <h2 id="scorecard-heading">Scorecard</h2>
+            <div class="card table-scroll">
+                <table class="scorecard">
+                    <caption class="visually-hidden">Latest saved result per test on each build</caption>
+                    <thead>
+                        <tr><th scope="col">Test</th><th scope="col">Vulnerable build</th><th scope="col">Fixed build</th><th scope="col">Verdict</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for group in comparable|groupby("test_id") %}
+                            {% set before = group.list|selectattr("build", "equalto", "vulnerable")|first|default(none) %}
+                            {% set after = group.list|selectattr("build", "equalto", "fixed")|first|default(none) %}
+                            <tr>
+                                <th scope="row"><strong>{{ group.grouper }}</strong> {{ group.list[0].name }}</th>
+                                <td>{% if before %}{{ result_status(before.status) }}{% else %}<span class="muted">No run</span>{% endif %}</td>
+                                <td>{% if after %}{{ result_status(after.status) }}{% else %}<span class="muted">No run</span>{% endif %}</td>
+                                <td>{{ verdict(before, after) }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    {% endif %}
 
     <section class="report-section" aria-labelledby="comparison-heading">
         <h2 id="comparison-heading">Build comparison</h2>

@@ -11,36 +11,69 @@
     <title>{% block title %}Orbitline Portal{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
 </head>
-<body>
+<body class="{{ 'portal portal--app' if actor else 'portal portal--public' }}">
     <a class="skip-link" href="#main-content">Skip to content</a>
     {% if portal_build in ("vulnerable", "fixed") %}
         <div id="build-banner" class="build-banner build-banner--{{ portal_build }}">LAB BUILD: {{ portal_build|upper }}</div>
     {% endif %}
-    <header class="portal-header">
-        <div class="shell portal-header__inner">
-            <a class="wordmark" href="{{ root }}/">Orbitline<span> Portal</span></a>
-            <nav aria-label="Primary">
-                {% if actor %}
-                    <a href="{{ root }}/dashboard"{% if request.path == "/dashboard" %} aria-current="page"{% endif %}>Dashboard</a>
-                    <a href="{{ root }}/profile/{{ actor.id }}"{% if request.path == "/profile/" ~ actor.id %} aria-current="page"{% endif %}>My profile</a>
+    {% if actor %}
+        {% set actor_name = actor.display_name|default(actor.username, true) %}
+        <div class="layout">
+            <aside class="side">
+                <a class="wordmark" href="{{ root }}/dashboard">
+                    <span class="wordmark__mark" aria-hidden="true">O</span>
+                    <span>Orbitline<small>Staff portal</small></span>
+                </a>
+                <nav class="side__nav" aria-label="Primary">
+                    <a href="{{ root }}/dashboard"{% if request.path == "/dashboard" %} aria-current="page"{% endif %}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>
+                        Dashboard
+                    </a>
+                    <a href="{{ root }}/profile/{{ actor.id }}"{% if request.path == "/profile/" ~ actor.id %} aria-current="page"{% endif %}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0"/></svg>
+                        My profile
+                    </a>
+                    <a href="{{ root }}/search"{% if request.path == "/search" %} aria-current="page"{% endif %}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM21 21l-4.3-4.3"/></svg>
+                        Search
+                    </a>
                     {% if actor.role == "admin" %}
-                        <a href="{{ root }}/admin"{% if request.path == "/admin" %} aria-current="page"{% endif %}>Admin</a>
+                        <a href="{{ root }}/admin"{% if request.path == "/admin" %} aria-current="page"{% endif %}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 5 3.4 8.6 8 9 4.6-.4 8-4 8-9V6l-8-3Z"/></svg>
+                            Admin
+                        </a>
                     {% endif %}
-                {% endif %}
-                <a href="{{ root }}/search"{% if request.path == "/search" %} aria-current="page"{% endif %}>Search</a>
-                {% if actor %}
+                </nav>
+                <div class="side__user">
+                    <span class="avatar" aria-hidden="true">{{ actor_name[:1]|upper }}</span>
+                    <span class="side__who">
+                        <strong>{{ actor_name }}</strong>
+                        <small>{{ "Administrator" if actor.role == "admin" else "Standard user" }}</small>
+                    </span>
                     <form method="post" action="{{ root }}/logout">
                         {% if form_token %}<input type="hidden" name="csrf_token" value="{{ form_token }}">{% endif %}
-                        <button class="button button--secondary" type="submit">Sign out</button>
+                        <button class="button button--ghost" type="submit">Sign out</button>
                     </form>
-                {% else %}
-                    <a href="{{ root }}/login"{% if request.path in ("/login", "/quick-login") %} aria-current="page"{% endif %}>Sign in</a>
-                {% endif %}
-            </nav>
+                </div>
+            </aside>
+            <main id="main-content" class="app-content" tabindex="-1">
+                {% block content %}{% endblock %}
+            </main>
         </div>
-    </header>
-    <main id="main-content" class="shell" tabindex="-1">
-        {% block content %}{% endblock %}
-    </main>
+    {% else %}
+        <header class="public-header">
+            <a class="wordmark wordmark--dark" href="{{ root }}/">
+                <span class="wordmark__mark" aria-hidden="true">O</span>
+                <span>Orbitline<small>Staff portal</small></span>
+            </a>
+            <nav class="public-nav" aria-label="Primary">
+                <a href="{{ root }}/search"{% if request.path == "/search" %} aria-current="page"{% endif %}>Search</a>
+                <a href="{{ root }}/login"{% if request.path in ("/login", "/quick-login") %} aria-current="page"{% endif %}>Sign in</a>
+            </nav>
+        </header>
+        <main id="main-content" class="public-content" tabindex="-1">
+            {{ self.content() }}
+        </main>
+    {% endif %}
 </body>
 </html>
