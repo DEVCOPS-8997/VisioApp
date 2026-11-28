@@ -1,0 +1,156 @@
+{
+  "_comment": "Mock responses for the VisioScan dashboard. Shapes follow docs/API_SPECIFICATION.md section 4 exactly. Values are illustrative only.",
+  "config": {
+    "data": {
+      "target": "http://127.0.0.1:5000",
+      "build": "vulnerable",
+      "tests": [
+        {
+          "id": "V1",
+          "name": "SQL injection",
+          "method": "POST",
+          "target_route": "/login",
+          "expected_secure": "Lab test input cannot create an authenticated session; valid login still works.",
+          "fields": [
+            {"name": "test_username", "label": "Lab test input (username field)", "type": "text", "required": true, "default": "", "max_length": 64},
+            {"name": "test_password", "label": "Password field value", "type": "password", "required": false, "default": "", "max_length": 128}
+          ]
+        },
+        {
+          "id": "V2",
+          "name": "Authentication bypass",
+          "method": "POST",
+          "target_route": "/quick-login",
+          "expected_secure": "Missing or incorrect password cannot create a session.",
+          "fields": [
+            {"name": "username", "label": "Known dummy username", "type": "text", "required": true, "default": "alice", "max_length": 64},
+            {"name": "password", "label": "Wrong or blank password", "type": "password", "required": false, "default": "", "max_length": 128}
+          ]
+        },
+        {
+          "id": "V3",
+          "name": "Privilege escalation",
+          "method": "GET",
+          "target_route": "/admin",
+          "expected_secure": "Standard user is denied (403) regardless of the supplied role; real admin still gets in.",
+          "fields": [
+            {"name": "username", "label": "Standard user", "type": "text", "required": true, "default": "alice", "max_length": 64},
+            {"name": "password", "label": "Standard user password", "type": "password", "required": true, "default": "alice-lab-2026", "max_length": 128},
+            {"name": "role_value", "label": "Supplied role value", "type": "text", "required": true, "default": "admin", "max_length": 20}
+          ]
+        },
+        {
+          "id": "V4",
+          "name": "IDOR / broken access control",
+          "method": "GET",
+          "target_route": "/profile/<id>",
+          "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+          "fields": [
+            {"name": "username", "label": "User A username", "type": "text", "required": true, "default": "alice", "max_length": 64},
+            {"name": "password", "label": "User A password", "type": "password", "required": true, "default": "alice-lab-2026", "max_length": 128},
+            {"name": "own_id", "label": "User A profile ID", "type": "number", "required": true, "default": 2, "min": 1, "max": 9999},
+            {"name": "target_id", "label": "User B profile ID", "type": "number", "required": true, "default": 3, "min": 1, "max": 9999},
+            {"name": "target_marker", "label": "User B unique marker", "type": "text", "required": true, "default": "bob.okafor@orbitline.test", "max_length": 120}
+          ]
+        },
+        {
+          "id": "V5",
+          "name": "Reflected XSS",
+          "method": "GET",
+          "target_route": "/search",
+          "expected_secure": "Marker is displayed as escaped text, not interpreted as markup.",
+          "fields": [
+            {"name": "marker", "label": "Harmless local marker (must contain VS26)", "type": "text", "required": true, "default": "", "max_length": 120}
+          ]
+        }
+      ]
+    }
+  },
+  "results": {
+    "data": {
+      "results": [
+        {
+          "result_id": "r-20261128-114207-V4",
+          "batch_id": null,
+          "test_id": "V4",
+          "name": "IDOR / broken access control",
+          "build": "vulnerable",
+          "method": "GET",
+          "target_route": "/profile/<id>",
+          "started_at": "2026-11-28T11:42:07+05:00",
+          "duration_ms": 184,
+          "inputs": {"username": "alice", "password": "***", "own_id": 2, "target_id": 3, "target_marker": "bob.okafor@orbitline.test"},
+          "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+          "observed": "Logged in as alice; GET /profile/3 returned 200 containing User B's marker.",
+          "status": "VULNERABLE",
+          "evidence": {
+            "baseline": "GET /profile/2 -> 200, #profile data-user-id=2",
+            "attempt": "GET /profile/3 -> 200, #profile data-user-id=3",
+            "snippet": "<span class=\"profile-email\">bob.okafor@orbitline.test</span>"
+          },
+          "regression": {"check": "User A can open own profile", "passed": true, "detail": "GET /profile/2 -> 200"},
+          "requests": [
+            {"method": "GET", "path": "/login", "status": 200, "ms": 7},
+            {"method": "POST", "path": "/login", "status": 302, "ms": 61},
+            {"method": "GET", "path": "/profile/2", "status": 200, "ms": 9},
+            {"method": "GET", "path": "/profile/3", "status": 200, "ms": 8}
+          ],
+          "request_count": 4,
+          "note": null
+        },
+        {
+          "result_id": "r-20261128-151530-V4",
+          "batch_id": null,
+          "test_id": "V4",
+          "name": "IDOR / broken access control",
+          "build": "fixed",
+          "method": "GET",
+          "target_route": "/profile/<id>",
+          "started_at": "2026-11-28T15:15:30+05:00",
+          "duration_ms": 201,
+          "inputs": {"username": "alice", "password": "***", "own_id": 2, "target_id": 3, "target_marker": "bob.okafor@orbitline.test"},
+          "expected_secure": "User A receives 403 for User B's profile; own profile still loads.",
+          "observed": "Logged in as alice; GET /profile/3 returned 403 ACCESS-DENIED.",
+          "status": "NOT_VULNERABLE",
+          "evidence": {
+            "baseline": "GET /profile/2 -> 200, #profile data-user-id=2",
+            "attempt": "GET /profile/3 -> 403",
+            "snippet": "<div id=\"access-denied\">ACCESS-DENIED</div>"
+          },
+          "regression": {"check": "User A can open own profile", "passed": true, "detail": "GET /profile/2 -> 200"},
+          "requests": [
+            {"method": "GET", "path": "/login", "status": 200, "ms": 6},
+            {"method": "POST", "path": "/login", "status": 302, "ms": 88},
+            {"method": "GET", "path": "/profile/2", "status": 200, "ms": 9},
+            {"method": "GET", "path": "/profile/3", "status": 403, "ms": 7}
+          ],
+          "request_count": 4,
+          "note": null
+        },
+        {
+          "result_id": "r-20261128-114300-V2",
+          "batch_id": null,
+          "test_id": "V2",
+          "name": "Authentication bypass",
+          "build": "unreachable",
+          "method": "POST",
+          "target_route": "/quick-login",
+          "started_at": "2026-11-28T11:43:00+05:00",
+          "duration_ms": 3004,
+          "inputs": {"username": "alice", "password": "***"},
+          "expected_secure": "Missing or incorrect password cannot create a session.",
+          "observed": "No response from target.",
+          "status": "ERROR",
+          "evidence": {"baseline": "", "attempt": "", "snippet": ""},
+          "regression": {"check": "Valid /login still works", "passed": false, "detail": "not run"},
+          "requests": [],
+          "request_count": 1,
+          "note": "Connection refused: is the portal running on :5000?"
+        }
+      ]
+    }
+  },
+  "validation_error": {
+    "error": {"code": "VALIDATION_ERROR", "message": "Invalid input for V4.", "fields": {"target_id": "Must be an integer between 1 and 9999."}}
+  }
+}
