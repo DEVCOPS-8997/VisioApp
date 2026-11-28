@@ -37,7 +37,11 @@ Full annotated tree: [docs/TEAM_AND_DEVELOPMENT_PLAN.md §2](docs/TEAM_AND_DEVEL
 
 ## Status
 
-Structure and stubs only. Code files contain their owner, purpose and agreed signatures; no logic is implemented yet. Setup and run commands will be added here once the apps run.
+On `ahmed/frontend`, the Orbitline screens and read-only VisioScan dashboards
+are implemented. The application factories in this branch are still stubs.
+See the [frontend guide](frontend/README.md) for a local preview and the
+[frontend status](frontend/STATUS.md) for completed work, verification, and
+integration gaps.
 
 ## Docs
 
