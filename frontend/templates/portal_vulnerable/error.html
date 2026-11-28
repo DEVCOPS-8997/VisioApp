@@ -1,1 +1,22 @@
-{# Owner: Ahmed (A2). Required markers: #access-denied on 403; generic 404/500. Contract: docs/API_SPECIFICATION.md §3 #}
+{% extends "base.html" %}
+
+{% set messages = {
+    400: ("Invalid request", "Check the information you submitted and try again."),
+    401: ("Sign-in required", "Sign in to continue."),
+    403: ("Access denied", "Your account does not have access to this page."),
+    404: ("Page not found", "Check the address or return to the portal."),
+    500: ("Something went wrong", "Try again in a moment.")
+} %}
+{% set status = status_code|default(code|default(500))|int %}
+{% set heading, summary = messages.get(status, messages[500]) %}
+
+{% block title %}{{ heading }} | Orbitline Portal{% endblock %}
+
+{% block content %}
+    <section class="panel error-panel" aria-labelledby="error-heading">
+        <h1 id="error-heading">{{ heading }}</h1>
+        {% if status == 403 %}<div id="access-denied" class="status-marker status-marker--denied">ACCESS-DENIED</div>{% endif %}
+        <p>{{ summary }}</p>
+        <a class="button button--secondary" href="{{ root }}/">Return to portal</a>
+    </section>
+{% endblock %}

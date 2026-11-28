@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__plugin_playwright_playwright__browser_take_screenshot",
+      "mcp__plugin_playwright_playwright__browser_type",
+      "mcp__plugin_playwright_playwright__browser_close",
+      "PowerShell(Stop-Process -Id 4624,15160 -Force -ErrorAction SilentlyContinue; Remove-Item -Recurse -Force d:\\\\Projects\\\\VisioApp\\\\.playwright-mcp, d:\\\\Projects\\\\VisioApp\\\\frontend\\\\static\\\\tool\\\\.playwright-mcp -ErrorAction SilentlyContinue; git -C d:\\\\Projects\\\\VisioApp diff --no-index --stat frontend/templates/portal_vulnerable frontend/templates/portal_fixed; \"diff exit: $LASTEXITCODE\"; Get-Content d:\\\\Projects\\\\VisioApp\\\\.env.example; Get-Content d:\\\\Projects\\\\VisioApp\\\\requirements.txt)",
+      "PowerShell($s=\"C:\\\\Users\\\\TAYYAB~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c7b2846e0fc0f4df\\\\342255b9-4136-4656-8ee0-179cd3ed79e0\\\\scratchpad\"; & D:\\\\DevKit\\\\venv\\\\Scripts\\\\python.exe \"$s\\\\e2e_portals.py\" 2>$null | Select-String \"FAIL|RESULT\"; & D:\\\\DevKit\\\\venv\\\\Scripts\\\\python.exe \"$s\\\\e2e_tool.py\" 2>$null | Select-String \"FAIL|RESULT\")",
+      "Bash(echo \"rc=$?\")",
+      "Bash(/d/DevKit/venv/Scripts/python.exe \"C:/Users/TAYYAB~1/AppData/Local/Temp/claude/c7b2846e0fc0f4df/342255b9-4136-4656-8ee0-179cd3ed79e0/scratchpad/verify_int/portal_check.py\")",
+      "Bash(/d/DevKit/venv/Scripts/python.exe \"C:/Users/TAYYAB~1/AppData/Local/Temp/claude/c7b2846e0fc0f4df/342255b9-4136-4656-8ee0-179cd3ed79e0/scratchpad/verify_int/tool_check.py\")",
+      "Bash(/d/DevKit/venv/Scripts/python.exe \"C:/Users/TAYYAB~1/AppData/Local/Temp/claude/c7b2846e0fc0f4df/342255b9-4136-4656-8ee0-179cd3ed79e0/scratchpad/verify_int/report_check.py\")",
+      "Bash(grep -nB8 \"display:\" frontend/static/tool/tool.css)"
+    ]
+  }
+}

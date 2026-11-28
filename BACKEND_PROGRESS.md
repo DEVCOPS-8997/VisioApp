@@ -12,7 +12,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done and smoke-tested
 | T2 Vulnerable portal | **Done, verified PASS** | `backend/portal_vulnerable/*.py` | T5, Saif S4/S5 |
 | T3 Tool core | **Done, verified PASS after fixes** | `config.py`, `http_client.py`, `results.py` | Saif S2, T4 |
 | T4 Tool API + export | **Done, verified PASS** | `pentest_tool/app.py`, `export.py` | Ahmed A3/A4 |
-| T5 Fixed portal | Built, verifier #3 PASS (T5.1–T5.6; T5.7 tags PASS); tool Run All verdicts blocked on Saif's checks + Ahmed's `portal_fixed` templates | `backend/portal_fixed/` | M5 |
+| T5 Fixed portal | Built, verifier #3 PASS (T5.1–T5.6; T5.7 tags PASS); `portal_fixed` templates now in place (INTEGRATION_PROGRESS I-10); tool Run All verdicts blocked only on Saif's checks | `backend/portal_fixed/` | M5 |
 | T6 Integration | `requirements.txt` and `.env.example` exist | root files, merges | M6 |
 
 Already done (scaffold): folder structure, stubs with agreed signatures, `requirements.txt` pinned, `.env.example`, `.gitignore`, mock contract `contracts/tool-api.mock.json`.
@@ -136,8 +136,8 @@ Status: **proposed**. Items marked ⚠ need a word with the team before the code
 
 ### T6 Integration
 - [ ] **T6.1** Merge PRs into `main` at M2, M3, M5, M6 (owners review their files)
-- [ ] **T6.2** End-to-end: seed → vulnerable → Run All (5 × VULNERABLE) → swap to fixed → Run All (5 × NOT VULNERABLE); < 10 s, < 40 requests (SM-1, SM-2)
-- [ ] **T6.3** `.env.example` and `requirements.txt` final check; `netstat` shows only 127.0.0.1
+- [~] **T6.2** (pipeline verified on both builds with the new frontend: build detected, 5 results, no 500; verdicts wait for Saif's checks; see INTEGRATION_PROGRESS) End-to-end: seed → vulnerable → Run All (5 × VULNERABLE) → swap to fixed → Run All (5 × NOT VULNERABLE); < 10 s, < 40 requests (SM-1, SM-2)
+- [~] **T6.3** (`.env.example` + `requirements.txt` checked OK 2026-11-28; `netstat` check at the final run) `.env.example` and `requirements.txt` final check; `netstat` shows only 127.0.0.1
 - [ ] **T6.4** (Could) V6 verbose errors with Saif, only if M5 is green before minute 150
 
 ## 5. Verification log (independent verifier agent)

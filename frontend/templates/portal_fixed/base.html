@@ -1,0 +1,46 @@
+{% set actor = current_user|default(user|default(none)) %}
+{% set root = request.script_root %}
+{% set portal_build = build|default(none) %}
+{% set form_token = csrf_token|default(none) %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if portal_build in ("vulnerable", "fixed") %}<meta name="portal-build" content="{{ portal_build }}">{% endif %}
+    <title>{% block title %}Orbitline Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {% if portal_build in ("vulnerable", "fixed") %}
+        <div id="build-banner" class="build-banner build-banner--{{ portal_build }}">LAB BUILD: {{ portal_build|upper }}</div>
+    {% endif %}
+    <header class="portal-header">
+        <div class="shell portal-header__inner">
+            <a class="wordmark" href="{{ root }}/">Orbitline<span> Portal</span></a>
+            <nav aria-label="Primary">
+                {% if actor %}
+                    <a href="{{ root }}/dashboard"{% if request.path == "/dashboard" %} aria-current="page"{% endif %}>Dashboard</a>
+                    <a href="{{ root }}/profile/{{ actor.id }}"{% if request.path == "/profile/" ~ actor.id %} aria-current="page"{% endif %}>My profile</a>
+                    {% if actor.role == "admin" %}
+                        <a href="{{ root }}/admin"{% if request.path == "/admin" %} aria-current="page"{% endif %}>Admin</a>
+                    {% endif %}
+                {% endif %}
+                <a href="{{ root }}/search"{% if request.path == "/search" %} aria-current="page"{% endif %}>Search</a>
+                {% if actor %}
+                    <form method="post" action="{{ root }}/logout">
+                        {% if form_token %}<input type="hidden" name="csrf_token" value="{{ form_token }}">{% endif %}
+                        <button class="button button--secondary" type="submit">Sign out</button>
+                    </form>
+                {% else %}
+                    <a href="{{ root }}/login"{% if request.path in ("/login", "/quick-login") %} aria-current="page"{% endif %}>Sign in</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <main id="main-content" class="shell" tabindex="-1">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

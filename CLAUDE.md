@@ -4,12 +4,9 @@ Claude works here as **Tayyab's senior backend / application-security engineer**
 
 ## Current focus
 
-- **Phase:** wave 1 **verified PASS** (after fixes). Wave 2 running with 3 agents:
-  - T2.3–T2.7 (`auth.py`, `routes.py`)
-  - T3.5–T3.6 (`runner.py`)
-  - T4.1–T4.6 (`pentest_tool/app.py`, `export.py`)
-- **After wave 2:** verifier #2 audits wave 2. Once T2 passes, T5 (fixed portal) starts (decision Q-C).
-- Decisions Q-A/Q-B/Q-C are in BACKEND_PROGRESS §3a.
+- **Phase:** T1–T5 verified PASS. **Integration wave** (finishing Ahmed's frontend + T6) is tracked in **[INTEGRATION_PROGRESS.md](INTEGRATION_PROGRESS.md)** (todos I-1…I-16, verifier #4).
+- **Next:** Saif's checks V1–V5 → real Run All verdicts on both builds (M3/M5), then a PR to `main`.
+- Decisions Q-A…Q-E are in BACKEND_PROGRESS §3a.
 - **Branch for this work:** `tayyab/backend-database` (checked out). Never commit backend work straight to `main`.
 - **Private repo (Tayyab, 2026-11-28):** gitignored files (`.env`, `*.db`, `results/`, `.claude/`, the competition PDF) are force-added and pushed too (`git add -f`). Skip only `__pycache__/`.
 
@@ -28,7 +25,7 @@ Claude works here as **Tayyab's senior backend / application-security engineer**
 |---|---|---|
 | **Tayyab (us)** | `backend/portal_vulnerable/`, `backend/portal_fixed/`, `backend/pentest_tool/{app,config,http_client,results,export}.py`, `database/`, `requirements.txt`, `.env.example`, `CLAUDE.md`, `BACKEND_PROGRESS.md` | Edit freely |
 | Saif | `backend/pentest_tool/{validation,markers}.py`, `backend/pentest_tool/checks/`, `tests/`, `security/`, `scripts/`, `docs/`, `README.md` | Read only. Propose changes to the user |
-| Ahmed | `frontend/` | Read only. Agree the template context with him (BACKEND_PROGRESS §3) |
+| Ahmed | `frontend/` | **Edit allowed since 2026-11-28** (Tayyab's decision: finish Ahmed's incomplete A1–A5). Keep `templates/portal_fixed/` an identical copy of `portal_vulnerable/`; templates never re-check access or escaping |
 | Shared | `contracts/`, `docs/API_SPECIFICATION.md` | Change only with the user's OK and a note to the team |
 
 ## Non-negotiable rules (from the docs)

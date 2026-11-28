@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{# quick_login.html sets sign_in_variant = "quick" before extending this page. #}
+{% set quick = sign_in_variant|default("standard") == "quick" %}
+{% set form_id = "quick-login-form" if quick else "login-form" %}
+{% set form_action = "/quick-login" if quick else "/login" %}
+{% set heading = "Quick sign in" if quick else "Sign in" %}
+
+{% block title %}{{ heading }} | Orbitline Portal{% endblock %}
+
+{% block content %}
+    {% set failed = error|default(false) %}
+    <section class="panel sign-in" aria-labelledby="sign-in-heading">
+        <h1 id="sign-in-heading">{{ heading }}</h1>
+        {% if quick %}<p class="muted">Alternate entry point for lab accounts.</p>{% endif %}
+        {% if failed %}
+            <p id="login-error" class="form-error" role="alert">Invalid username or password</p>
+        {% endif %}
+        <form id="{{ form_id }}" class="fields" method="post" action="{{ root }}{{ form_action }}">
+            {% if form_token %}<input type="hidden" name="csrf_token" value="{{ form_token }}">{% endif %}
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" value="{{ request.form.get('username', '') }}"
+                       autocomplete="username" maxlength="64" required{% if failed %} aria-describedby="login-error"{% endif %}>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password"
+                       maxlength="128"{% if not quick %} required{% endif %}{% if failed %} aria-describedby="login-error"{% endif %}>
+            </div>
+            <button class="button" type="submit">{{ heading }}</button>
+        </form>
+        <p class="sign-in__alt">
+            {% if quick %}<a href="{{ root }}/login">Use the standard sign-in</a>
+            {% else %}<a href="{{ root }}/quick-login">Quick sign in</a>{% endif %}
+        </p>
+    </section>
+{% endblock %}

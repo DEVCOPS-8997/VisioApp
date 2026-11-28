@@ -1,7 +1,7 @@
 # AGENT.md: status snapshot of Tayyab's backend modules (for resuming after compaction)
 
-Snapshot: 2026-11-28. Branch `tayyab/backend-database`. **Nothing committed yet**; all work is uncommitted in the working tree.
-Read in this order to resume: this file → [CLAUDE.md](CLAUDE.md) (rules, workflow) → [BACKEND_PROGRESS.md](BACKEND_PROGRESS.md) (todos, decisions D1–D19, Q-A…Q-D, verification log).
+Snapshot: 2026-11-28. Branch `tayyab/backend-database`. Pushed: f7090d0 (backend) + 4dad2d5 (data files). **Uncommitted:** the integration wave (Ahmed's frontend checked out from `origin/ahmed/frontend` and completed, `/report` `results` context, docs).
+Read in this order to resume: this file → [CLAUDE.md](CLAUDE.md) (rules, workflow) → [INTEGRATION_PROGRESS.md](INTEGRATION_PROGRESS.md) (current wave) → [BACKEND_PROGRESS.md](BACKEND_PROGRESS.md) (todos, decisions D1–D19, Q-A…Q-E, verification log).
 
 ## 1. Module status
 
@@ -11,15 +11,13 @@ Read in this order to resume: this file → [CLAUDE.md](CLAUDE.md) (rules, workf
 | T2 Vulnerable portal | T2.1–T2.7 | ✅ | ✅ PASS (verifiers #1 + #2) | `backend/portal_vulnerable/{__init__,app,db,auth,routes}.py`; exactly 5 `# INTENTIONAL-VULN` tags (auth.py V1, V2; routes.py V3, V4, V5) |
 | T3 Tool core | T3.1–T3.6 | ✅ | ✅ PASS after fixes | `config.py`, `http_client.py`, `results.py`, `runner.py` |
 | T4 Tool API + export | T4.1–T4.6 | ✅ | ✅ PASS (verifier #2, E2E against a live portal) | `pentest_tool/app.py`, `export.py`; 54/54 own smoke checks against a fake runner |
-| T5 Fixed portal | T5.1–T5.7 | ✅ (41/41 smoke) | ✅ PASS (verifier #3); T5.7 Run All verdicts blocked on teammates | Copy to `backend/portal_fixed/` + F1–F6, tags → `# FIX V<n>`, no commit |
-| T6 Integration | T6.1–T6.4 | ❌ | n/a | Merges at M2/M3/M5/M6, E2E Run All both builds, `.env.example`/`requirements.txt` check, optional V6 |
+| T5 Fixed portal | T5.1–T5.7 | ✅ (41/41 smoke) | ✅ PASS (verifier #3); T5.7 Run All verdicts blocked on Saif's checks | Copy to `backend/portal_fixed/` + F1–F6, tags → `# FIX V<n>`; templates now in `frontend/templates/portal_fixed/` |
+| T6 Integration | T6.1–T6.4 | 🟡 | E2E pipeline PASS on both builds | Frontend completed (INTEGRATION_PROGRESS I-1…I-16); verdicts wait for Saif; PR to `main` pending |
+| Ahmed's frontend A1–A5 | I-1…I-11 | ✅ (completed by us) | verifier #4 | All §3 markers, V2–V5 visible/blocked correctly, scan controls, report inputs/evidence |
 
 ## 2. Agents in flight at snapshot time
 
-1. **Verifier #2:** DONE. Waves 2a and 2b PASS; all findings fixed (see §3). One open question → Q-E (Run All with blank V1/V5 inputs).
-2. **T5 agent:** DONE (copy + F1–F6, 5 `# FIX` tags; the coordinator added fail-closed hash check + `hashed` seed hint). **Verifier #3** now audits T5 + Q-E.
-   - (old note) **T5 fixed-portal agent:** copying `portal_vulnerable` → `portal_fixed` and applying the fixes. → On its report: review `git diff --no-index backend/portal_vulnerable backend/portal_fixed`, tick T5, then run a **verifier on T5**.
-   - ⚠ After the copy may have happened, the coordinator edited the **docstring** of `portal_vulnerable/app.py` (import note). If the fixed copy has the old docstring, sync it so the diff shows only fixes.
+1. **Verifier #4** audits the integration wave (I-1…I-14). On its report: fix findings, mark I-15, record in INTEGRATION_PROGRESS §4.
 
 ## 3. Fixes applied after verification (all re-tested)
 
@@ -49,7 +47,7 @@ Read in this order to resume: this file → [CLAUDE.md](CLAUDE.md) (rules, workf
 
 ## 5. Waiting on teammates (BACKEND_PROGRESS §3)
 
-- **Ahmed:**
+- **Ahmed: RESOLVED by us on 2026-11-28 (see INTEGRATION_PROGRESS).** Original review of `origin/ahmed/frontend` @ 820295f: styling, a11y and the results view are good, BUT none of the API_SPEC §3 markers are present (meta, banner, login-error, session/admin/access-denied/profile/search-echo, form IDs); `admin.html`/`profile.html` re-check role/ownership and `search.html` uses `forceescape`, which hides V3/V4/V5 in the vulnerable build; `quick_login.html` posts to `/login`; the tool index has no config forms or Run/Run All; `report.html` expects `results` (we pass `summary`/`groups`, so add `results=store.list()` on our side); there's no `portal_fixed/` copy. Saif: his remote branch = main (nothing pushed).
   - Template context (D9 + the tool's `index`/`report` variables).
   - No `|safe` in `search.html`; no inline JS/CSS (CSP).
   - Literal paths or `url_for('portal.*')`.

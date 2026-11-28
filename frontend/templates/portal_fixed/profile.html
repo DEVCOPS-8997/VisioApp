@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Profile | Orbitline Portal{% endblock %}
+
+{# Who may view which profile is decided only by the /profile/<id> route. The template shows what it is given. #}
+{% block content %}
+    {% set subject = profile|default(none) %}
+    {% if subject %}
+        <section id="profile" class="panel" data-user-id="{{ subject.id }}" aria-labelledby="profile-heading">
+            <h1 id="profile-heading"><span class="profile-name">{{ subject.display_name }}</span></h1>
+            <dl class="details">
+                <div><dt>Email</dt><dd><span class="profile-email">{{ subject.email }}</span></dd></div>
+                <div><dt>Profile ID</dt><dd>{{ subject.id }}</dd></div>
+            </dl>
+        </section>
+    {% else %}
+        <h1>Profile unavailable</h1>
+        <p>This profile could not be displayed.</p>
+    {% endif %}
+{% endblock %}

@@ -1,1 +1,3 @@
-{# Owner: Ahmed (A2). Required markers: #quick-login-form, #login-error. Contract: docs/API_SPECIFICATION.md §3 #}
+{# Alternate entry page: same layout as login.html, but its own form ID and action (POST /quick-login). #}
+{% set sign_in_variant = "quick" %}
+{% extends "login.html" %}

@@ -1,1 +1,14 @@
-{# Owner: Ahmed (A2). Required markers: #admin-marker. Contract: docs/API_SPECIFICATION.md §3 #}
+{% extends "base.html" %}
+
+{% block title %}Administration | Orbitline Portal{% endblock %}
+
+{# Access is decided only by the /admin route (it returns 403 otherwise). The template never re-checks the role. #}
+{% block content %}
+    <h1>Administration</h1>
+    <section class="panel" aria-labelledby="admin-heading">
+        <h2 id="admin-heading">Administrator access</h2>
+        <div id="admin-marker" class="status-marker">ADMIN-PANEL-OK</div>
+        <p>The administration panel is open for this session.</p>
+        <a class="button button--secondary" href="{{ root }}/dashboard">Back to dashboard</a>
+    </section>
+{% endblock %}
