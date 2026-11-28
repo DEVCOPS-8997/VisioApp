@@ -18,8 +18,17 @@ Read in this order to resume: this file → [CLAUDE.md](CLAUDE.md) (rules, workf
 ## 2. Agents in flight at snapshot time
 
 1. **Integration wave PUSHED** as a0d6102 on `origin/tayyab/backend-database` (2026-11-28, at Tayyab's request, before verifier #4 finished).
-2. **Verifier #4 DONE:** 14/14 PASS. Its should-fix items and nits are applied and re-tested (INTEGRATION_PROGRESS §4). **Uncommitted:** push when Tayyab asks.
-3. Scratch E2E scripts: `scratchpad\e2e_portals.py` (36 checks, both builds) and `scratchpad\e2e_tool.py` (starts real portals on :5000, temp store). `serve_tool.py` runs the tool with a throwaway store.
+2. **Verifier #4 DONE:** 14/14 PASS. Its should-fix items and nits are applied and re-tested (INTEGRATION_PROGRESS §4). Pushed as 18531a3.
+3. **Saif's branch verified (2026-11-28)**, see [TEAM_STATUS.md](TEAM_STATUS.md) and [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md):
+   - Combined copy at `D:\Projects\VisioApp-verify` (git worktree, our HEAD + `origin/saif/security-testing-docs` merged, not committed). His suite passes 33/33.
+   - `results.py` now uses the `if __package__:` import (uncommitted), so no `PYTHONPATH` is needed.
+   - Found:
+     - V5 marker rule rejects `<b>VS26</b>` (the brief needs a markup marker).
+     - S2 checks are still stubs.
+     - S4 has no vulnerable-build attack tests.
+     - The ZIP script builds the wrong package.
+   - Combined-copy scripts: `scratchpad\combined\`.
+4. Scratch E2E scripts: `scratchpad\e2e_portals.py` (36 checks, both builds) and `scratchpad\e2e_tool.py` (starts real portals on :5000, temp store). `serve_tool.py` runs the tool with a throwaway store.
 
 ## 3. Fixes applied after verification (all re-tested)
 
