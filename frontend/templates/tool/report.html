@@ -1,1 +1,130 @@
-{# Owner: Ahmed (A4). Required markers: grouped V1-V5, Vulnerable vs Fixed columns, print styles. Contract: docs/API_SPECIFICATION.md §3 #}
+{% extends "base.html" %}
+
+{% block title %}Remediation report | VisioScan{% endblock %}
+
+{% macro result_status(status) %}
+    {% set labels = {
+        "VULNERABLE": ("Vulnerable", "issue"),
+        "NOT_VULNERABLE": ("Not vulnerable", "pass"),
+        "INCONCLUSIVE": ("Inconclusive", "neutral"),
+        "ERROR": ("Error", "neutral")
+    } %}
+    {% set label, tone = labels.get(status, ("Unknown status", "neutral")) %}
+    <span class="status status--{{ tone }}">{{ label }}</span>
+{% endmacro %}
+
+{% macro build_result(heading, result) %}
+    <div class="comparison__build">
+        <h4>{{ heading }}</h4>
+        {% if result %}
+            <div class="result-meta">
+                {{ result_status(result.status) }}
+                <time datetime="{{ result.started_at }}">{{ result.started_at }}</time>
+            </div>
+            <dl class="result-details">
+                {% if result.observed %}
+                    <dt>Observed</dt>
+                    <dd>{{ result.observed|forceescape }}</dd>
+                {% endif %}
+                {% if result.expected_secure %}
+                    <dt>Expected secure behavior</dt>
+                    <dd>{{ result.expected_secure|forceescape }}</dd>
+                {% endif %}
+                <dt>Regression check</dt>
+                {% set regression = result.regression|default({}, true) %}
+                <dd>
+                    {% if regression.passed is sameas true %}
+                        <strong>Passed</strong>
+                    {% elif regression.passed is sameas false %}
+                        <strong>Failed</strong>
+                    {% else %}
+                        <span class="muted">No outcome recorded</span>
+                    {% endif %}
+                    {% if regression.check %}<div>{{ regression.check|forceescape }}</div>{% endif %}
+                    {% if regression.detail %}<div class="muted">{{ regression.detail|forceescape }}</div>{% endif %}
+                </dd>
+            </dl>
+        {% else %}
+            <p class="muted empty-result">No result recorded for this build.</p>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% block content %}
+    {# Pass results newest first, in the same order as the stored-results API. #}
+    {% set saved_results = results|default([], true) %}
+    {% set comparable = saved_results|selectattr("build", "in", ("vulnerable", "fixed"))|list %}
+    {% set unclassified = saved_results|rejectattr("build", "in", ("vulnerable", "fixed"))|list %}
+    <header class="report-header">
+        <div class="report-title-row">
+            <h1>Remediation report</h1>
+            <button class="tool-button print-action" type="button" data-print-report hidden>Print report</button>
+        </div>
+        <dl class="report-meta">
+            <div>
+                <dt>Target</dt>
+                <dd>{{ target|default("Not recorded", true) }}</dd>
+            </div>
+            <div>
+                <dt>Generated</dt>
+                <dd>
+                    {% if generated_at|default(none) %}
+                        <time datetime="{{ generated_at }}">{{ generated_at }}</time>
+                    {% else %}
+                        Not recorded
+                    {% endif %}
+                </dd>
+            </div>
+        </dl>
+    </header>
+
+    <dl class="report-summary" aria-label="Stored results by build">
+        <div>
+            <dt>Vulnerable build results</dt>
+            <dd>{{ comparable|selectattr("build", "equalto", "vulnerable")|list|length }}</dd>
+        </div>
+        <div>
+            <dt>Fixed build results</dt>
+            <dd>{{ comparable|selectattr("build", "equalto", "fixed")|list|length }}</dd>
+        </div>
+        <div>
+            <dt>Unclassified results</dt>
+            <dd>{{ unclassified|length }}</dd>
+        </div>
+    </dl>
+
+    <section class="report-section" aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading">Build comparison</h2>
+        {% for group in comparable|groupby("test_id") %}
+            {% set before = group.list|selectattr("build", "equalto", "vulnerable")|first|default(none) %}
+            {% set after = group.list|selectattr("build", "equalto", "fixed")|first|default(none) %}
+            <article class="comparison">
+                <h3 class="comparison__heading"><span>{{ group.grouper }}</span> {{ group.list[0].name }}</h3>
+                <div class="comparison__builds">
+                    {{ build_result("Vulnerable build", before) }}
+                    {{ build_result("Fixed build", after) }}
+                </div>
+            </article>
+        {% else %}
+            <p class="empty-state">No results from either build are available to compare.</p>
+        {% endfor %}
+    </section>
+
+    {% if unclassified %}
+        <section class="report-section" aria-labelledby="unclassified-heading">
+            <h2 id="unclassified-heading">Unclassified results</h2>
+            <ul class="unclassified">
+                {% for result in unclassified %}
+                    <li>
+                        <div class="unclassified__heading">
+                            <strong>{{ result.test_id }} {{ result.name }}</strong>
+                            {{ result_status(result.status) }}
+                        </div>
+                        <p class="muted">{{ result.build|capitalize }} · <time datetime="{{ result.started_at }}">{{ result.started_at }}</time></p>
+                        {% if result.note %}<p>{{ result.note|forceescape }}</p>{% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+{% endblock %}

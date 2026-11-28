@@ -1,1 +1,68 @@
-{# Owner: Ahmed (A2). Required markers: #session-marker (data-user, data-role). Contract: docs/API_SPECIFICATION.md §3 #}
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Orbitline Portal{% endblock %}
+
+{% block content %}
+    {% if actor %}
+        {% set display_name = actor.display_name|default(actor.username, true) %}
+        {% set role_name = "Administrator" if actor.role == "admin" else "Standard user" %}
+        <div class="portal-dashboard">
+            <header class="portal-dashboard__header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome, {{ display_name }}</p>
+                </div>
+                <a class="button portal-dashboard__primary" href="{{ root }}/profile/{{ actor.id }}">View profile <span aria-hidden="true">↗</span></a>
+            </header>
+
+            <dl class="portal-metrics" aria-label="Account overview">
+                <div>
+                    <dt>Username <span class="portal-metric-icon" aria-hidden="true">@</span></dt>
+                    <dd>{{ actor.username }}</dd>
+                </div>
+                <div>
+                    <dt>Account role <span class="portal-metric-icon portal-metric-icon--violet" aria-hidden="true">◇</span></dt>
+                    <dd>{{ role_name }}</dd>
+                </div>
+                <div>
+                    <dt>Session <span class="portal-metric-icon portal-metric-icon--green" aria-hidden="true">✓</span></dt>
+                    <dd>Signed in</dd>
+                </div>
+                <div>
+                    <dt>Portal build <span class="portal-metric-icon portal-metric-icon--amber" aria-hidden="true">▤</span></dt>
+                    <dd>{{ portal_build|capitalize if portal_build else "Unspecified" }}</dd>
+                </div>
+            </dl>
+
+            <div class="portal-dashboard__panels">
+                <section class="portal-card" aria-labelledby="account-heading">
+                    <h2 id="account-heading">Account details</h2>
+                    <dl class="portal-account-details">
+                        <div><dt>Display name</dt><dd>{{ display_name }}</dd></div>
+                        <div><dt>Username</dt><dd>{{ actor.username }}</dd></div>
+                        {% if actor.email|default(none) %}<div><dt>Email</dt><dd>{{ actor.email }}</dd></div>{% endif %}
+                        <div><dt>Role</dt><dd>{{ role_name }}</dd></div>
+                    </dl>
+                </section>
+                <section class="portal-card" aria-labelledby="actions-heading">
+                    <h2 id="actions-heading">Quick actions</h2>
+                    <ul class="portal-quick-actions">
+                        <li><a href="{{ root }}/search"><span>Search the portal</span><span aria-hidden="true">→</span></a></li>
+                        {% if actor.role == "admin" %}
+                            <li><a href="{{ root }}/admin"><span>Open administration</span><span aria-hidden="true">→</span></a></li>
+                        {% endif %}
+                        <li>
+                            <form method="post" action="{{ root }}/logout">
+                                {% if form_token %}<input type="hidden" name="csrf_token" value="{{ form_token }}">{% endif %}
+                                <button type="submit"><span>Sign out</span><span aria-hidden="true">→</span></button>
+                            </form>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    {% else %}
+        <h1>Sign in to see your dashboard</h1>
+        <a class="button" href="{{ root }}/login">Sign in</a>
+    {% endif %}
+{% endblock %}

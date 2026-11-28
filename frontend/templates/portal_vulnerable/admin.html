@@ -1,1 +1,17 @@
-{# Owner: Ahmed (A2). Required markers: #admin-marker. Contract: docs/API_SPECIFICATION.md §3 #}
+{% extends "base.html" %}
+
+{% block title %}Administration | Orbitline Portal{% endblock %}
+
+{% block content %}
+    {% if actor and actor.role == "admin" %}
+        <h1>Administration</h1>
+        <section class="panel" aria-labelledby="admin-heading">
+            <h2 id="admin-heading">Administrator access</h2>
+            <p>You’re signed in with an administrator account.</p>
+            <a class="button button--secondary" href="{{ root }}/dashboard">Back to dashboard</a>
+        </section>
+    {% else %}
+        <h1>Access denied</h1>
+        <p>This page requires an administrator account.</p>
+    {% endif %}
+{% endblock %}

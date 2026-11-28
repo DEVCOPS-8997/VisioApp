@@ -1,1 +1,21 @@
-{# Owner: Ahmed (A2). Required markers: #search-echo (raw reflection = V5 in this build). Contract: docs/API_SPECIFICATION.md §3 #}
+{% extends "base.html" %}
+
+{% block title %}Search | Orbitline Portal{% endblock %}
+
+{% block content %}
+    {% set query = q|default(request.args.get("q", ""), true) %}
+    <h1>Search</h1>
+    <section class="panel" aria-labelledby="search-heading">
+        <h2 id="search-heading">Search the portal</h2>
+        <form class="search-form" role="search" method="get" action="{{ root }}/search">
+            <div class="field">
+                <label for="search-query">Search terms</label>
+                <input id="search-query" name="q" type="search" value="{{ query|forceescape }}" maxlength="200" required>
+            </div>
+            <button class="button" type="submit">Search</button>
+        </form>
+        {% if query %}
+            <p class="search-query">Search terms submitted <strong>{{ query|forceescape }}</strong></p>
+        {% endif %}
+    </section>
+{% endblock %}

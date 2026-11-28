@@ -1,1 +1,27 @@
-{# Owner: Ahmed (A2). Required markers: #login-form, #login-error. Contract: docs/API_SPECIFICATION.md §3 #}
+{% extends "base.html" %}
+
+{% block title %}Sign in | Orbitline Portal{% endblock %}
+
+{% block content %}
+    {% set failed = login_failed|default(request.method == "POST") %}
+    <section class="panel sign-in" aria-labelledby="sign-in-heading">
+        <h1 id="sign-in-heading">Sign in</h1>
+        {% if failed %}
+            <p class="form-error" id="sign-in-feedback" role="alert">Invalid username or password.</p>
+        {% endif %}
+        <form class="fields" method="post" action="{{ root }}/login">
+            {% if form_token %}<input type="hidden" name="csrf_token" value="{{ form_token }}">{% endif %}
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" value="{{ username|default(request.form.get('username', '')) }}"
+                       autocomplete="username" maxlength="64" required{% if failed %} aria-describedby="sign-in-feedback"{% endif %}>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password"
+                       maxlength="128" required{% if failed %} aria-describedby="sign-in-feedback"{% endif %}>
+            </div>
+            <button class="button" type="submit">Sign in</button>
+        </form>
+    </section>
+{% endblock %}

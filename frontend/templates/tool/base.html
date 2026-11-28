@@ -1,1 +1,27 @@
-{# Owner: Ahmed (A3). Required markers: none; offline only, no CDN. Contract: docs/API_SPECIFICATION.md §3 #}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}VisioScan{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tool.css') }}">
+    <script src="{{ url_for('static', filename='tool.js') }}" defer></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="masthead">
+        <div class="shell masthead__inner">
+            <a class="wordmark" href="{{ request.script_root }}/">Visio<span>Scan</span></a>
+            <nav aria-label="Primary">
+                <a href="{{ request.script_root }}/"{% if request.path == "/" %} aria-current="page"{% endif %}>Results</a>
+                <a href="{{ request.script_root }}/report"{% if request.path == "/report" %} aria-current="page"{% endif %}>Remediation report</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell" id="main-content" tabindex="-1">
+        {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

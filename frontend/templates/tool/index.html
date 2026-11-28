@@ -1,1 +1,116 @@
-{# Owner: Ahmed (A3). Required markers: forms rendered from /api/v1/config fields; results table. Contract: docs/API_SPECIFICATION.md §3 #}
+{% extends "base.html" %}
+
+{% block title %}Results dashboard | VisioScan{% endblock %}
+
+{% block content %}
+    <section class="dashboard" data-results-url="{{ request.script_root }}/api/v1/results" aria-labelledby="dashboard-heading">
+        <header class="dashboard-header">
+            <h1 id="dashboard-heading">Results dashboard</h1>
+            <div class="dashboard-actions">
+                <button class="tool-button" type="button" data-reload-results hidden>Refresh</button>
+                <a class="tool-button dashboard-report-link" href="{{ request.script_root }}/report">Comparison report <span aria-hidden="true">↗</span></a>
+            </div>
+        </header>
+        <dl class="dashboard-summary" aria-label="Saved results overview" data-results-summary hidden>
+            <div>
+                <dt>Saved results <span class="metric-icon metric-icon--blue" aria-hidden="true">▤</span></dt>
+                <dd data-summary-total></dd>
+            </div>
+            <div>
+                <dt>Checks reviewed <span class="metric-icon metric-icon--violet" aria-hidden="true">≡</span></dt>
+                <dd data-summary-tests></dd>
+            </div>
+            <div>
+                <dt>Fixed checks cleared <span class="metric-icon metric-icon--green" aria-hidden="true">✓</span></dt>
+                <dd><span data-summary-fixed></span><small data-summary-fixed-caption></small></dd>
+            </div>
+            <div>
+                <dt>Inconclusive or error <span class="metric-icon metric-icon--amber" aria-hidden="true">!</span></dt>
+                <dd data-summary-unresolved></dd>
+            </div>
+        </dl>
+        <div class="dashboard-insights" data-dashboard-insights hidden>
+            <section class="results-panel" aria-labelledby="outcomes-heading">
+                <div class="insight-heading">
+                    <h2 id="outcomes-heading">Outcomes by build</h2>
+                </div>
+                <div class="outcomes-chart">
+                    <ul class="chart-legend" aria-label="Outcome categories">
+                        <li class="outcome--issue">Vulnerable</li>
+                        <li class="outcome--pass">Not vulnerable</li>
+                        <li class="outcome--neutral">Review or unknown</li>
+                    </ul>
+                    <dl class="outcome-groups">
+                        {% for key, label in (("vulnerable", "Vulnerable build"), ("fixed", "Fixed build"), ("unclassified", "Unclassified")) %}
+                            <div data-build-outcomes="{{ key }}">
+                                <dt>{{ label }}</dt>
+                                <dd>
+                                    <div class="outcome-track" aria-hidden="true">
+                                        <span class="outcome-segment outcome--issue"></span>
+                                        <span class="outcome-segment outcome--pass"></span>
+                                        <span class="outcome-segment outcome--neutral"></span>
+                                    </div>
+                                    <span class="outcome-total" data-outcome-total aria-hidden="true"></span>
+                                    <span class="outcome-description" data-outcome-description></span>
+                                </dd>
+                            </div>
+                        {% endfor %}
+                    </dl>
+                </div>
+            </section>
+            <section class="results-panel activity-panel" aria-labelledby="activity-heading">
+                <div class="insight-heading">
+                    <h2 id="activity-heading">Recent activity</h2>
+                </div>
+                <ol class="activity-list"></ol>
+                <p class="activity-empty muted" hidden>No saved activity yet.</p>
+            </section>
+        </div>
+        <section class="results-panel" aria-labelledby="saved-results-heading">
+            <div class="results-panel__header">
+                <h2 id="saved-results-heading">Saved results</h2>
+                <div class="results-toolbar" data-results-controls hidden>
+                    <div class="results-filter">
+                        <label for="build-filter">Build</label>
+                        <select id="build-filter">
+                            <option value="all">All builds</option>
+                            <option value="vulnerable">Vulnerable</option>
+                            <option value="fixed">Fixed</option>
+                            <option value="unclassified">Unclassified</option>
+                        </select>
+                    </div>
+                    <div class="results-filter">
+                        <label for="status-filter">Status</label>
+                        <select id="status-filter">
+                            <option value="all">All statuses</option>
+                            <option value="VULNERABLE">Vulnerable</option>
+                            <option value="NOT_VULNERABLE">Not vulnerable</option>
+                            <option value="INCONCLUSIVE">Inconclusive</option>
+                            <option value="ERROR">Error</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="results-status" class="muted results-feedback" role="status"></p>
+                <noscript><p class="results-feedback">JavaScript is required to load saved results.</p></noscript>
+            </div>
+            <div class="results-table" role="region" aria-label="Saved results table" tabindex="0" hidden>
+                <table>
+                    <caption class="visually-hidden">Stored outcomes in newest-first order</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Test</th>
+                            <th scope="col">Build</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Recorded</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="results-exports" role="group" aria-label="Download displayed summary" data-results-exports hidden>
+                <button class="tool-button" type="button" data-export-summary="json">Download summary JSON</button>
+                <button class="tool-button" type="button" data-export-summary="csv">Download summary CSV</button>
+            </div>
+        </section>
+    </section>
+{% endblock %}

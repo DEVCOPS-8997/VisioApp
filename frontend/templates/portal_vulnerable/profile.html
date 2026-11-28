@@ -1,1 +1,20 @@
-{# Owner: Ahmed (A2). Required markers: #profile (data-user-id), .profile-name, .profile-email. Contract: docs/API_SPECIFICATION.md §3 #}
+{% extends "base.html" %}
+
+{% block title %}Profile | Orbitline Portal{% endblock %}
+
+{% block content %}
+    {% set subject = profile|default(none) %}
+    {% if actor and subject and (actor.id == subject.id or actor.role == "admin") %}
+        <h1>{{ subject.display_name|default(subject.username, true) }}</h1>
+        <section class="panel" aria-labelledby="profile-heading">
+            <h2 id="profile-heading">Profile details</h2>
+            <dl class="details">
+                {% if subject.username is defined %}<div><dt>Username</dt><dd>{{ subject.username }}</dd></div>{% endif %}
+                <div><dt>Email</dt><dd>{{ subject.email }}</dd></div>
+            </dl>
+        </section>
+    {% else %}
+        <h1>Profile unavailable</h1>
+        <p>This profile could not be displayed.</p>
+    {% endif %}
+{% endblock %}
