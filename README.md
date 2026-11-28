@@ -1,29 +1,44 @@
-﻿# VisioApp
+﻿# VisioApp: Build, Break & Secure
 
-Initial project structure. The stack evident so far is Python Flask + SQLite + HTML/CSS/vanilla JS; final choices are still open (see "Open decisions").
+Two local Flask apps for the Visio Spark 2026 web security challenge:
 
-## Layout
+- **Orbitline Portal** (`127.0.0.1:5000`): an employee portal in a **vulnerable** build (flaws V1–V5) and a **fixed** build.
+- **VisioScan** (`127.0.0.1:5001`): a testing tool that runs bounded checks against the portal and exports evidence.
 
-| Path | Purpose | Primary owner |
-| --- | --- | --- |
-| `frontend/` | Templates and static assets (CSS, JS, images) | Ahmed |
-| `backend/app/` | Server application: `api/` (routes), `auth/` (authn/authz), `services/` (business logic), `models/` (data access), `utils/` | Tayyab |
-| `database/` | `migrations/` and `seeds/`. Local DB files are git-ignored | Tayyab |
-| `contracts/` | API definitions and shared contracts between frontend and backend | Tayyab + Ahmed |
-| `security/` | Security configuration, policies and review material | Saif |
-| `tests/` | `unit/`, `integration/`, `e2e/` | Saif |
-| `docs/` | Project documentation | Saif |
-| `deploy/` | Deployment and container configuration | Tayyab |
-| `scripts/` | Developer and automation scripts | shared |
+Stack: Python 3.12, Flask 3.1, SQLite (`sqlite3`), `requests`, HTML/CSS/vanilla JS. No frontend framework, works offline.
 
-Ownership is a guideline for branching, not a folder-per-person split. Each role works inside the technical area above.
+## Team
 
-## Conventions
+| Member | Area | Branch |
+|---|---|---|
+| Tayyab | Backend, database, integration | `tayyab/backend-database` |
+| Ahmed | Frontend | `ahmed/frontend` |
+| Saif | Security testing, documentation | `saif/security-testing-docs` |
 
-- Lowercase names; `snake_case` for Python, `kebab-case` for web assets.
-- Empty folders contain a `.gitkeep`; delete it when the folder gets real files.
-- Copy `.env.example` to `.env` for local settings. Never commit `.env`.
+Module split, roadmap and Git workflow: [docs/TEAM_AND_DEVELOPMENT_PLAN.md](docs/TEAM_AND_DEVELOPMENT_PLAN.md).
 
-## Open decisions
+## Folder structure
 
-Backend entry point and dependency files, how Flask is pointed at `frontend/`, migration tooling, API contract format, and test tooling.
+```
+backend/portal_vulnerable/   vulnerable portal (Tayyab)
+backend/portal_fixed/        fixed portal, created later as a copy (Tayyab)
+backend/pentest_tool/        VisioScan: core + API (Tayyab), validation, markers, checks/ (Saif)
+frontend/templates/          portal_vulnerable/ and tool/ templates (Ahmed)
+frontend/static/             portal/ and tool/ CSS + JS (Ahmed)
+database/                    schema.sql, seeds/seed.py (Tayyab)
+contracts/                   tool-api.mock.json, shared API mock (shared)
+security/evidence/           before/after evidence (Saif)
+tests/                       unit/ and integration/ (Saif)
+scripts/                     package_zip.py (Saif)
+docs/                        PRD, blueprint, tech stack, API spec, DB design, team and security plans
+```
+
+Full annotated tree: [docs/TEAM_AND_DEVELOPMENT_PLAN.md §2](docs/TEAM_AND_DEVELOPMENT_PLAN.md#2-folder-structure).
+
+## Status
+
+Structure and stubs only. Code files contain their owner, purpose and agreed signatures; no logic is implemented yet. Setup and run commands will be added here once the apps run.
+
+## Docs
+
+[PRD](docs/PRD.md) · [Blueprint](docs/PROJECT_BLUEPRINT.md) · [Tech stack](docs/TECH_STACK.md) · [API spec](docs/API_SPECIFICATION.md) · [Database design](docs/DATABASE_DESIGN.md) · [Security plan](docs/SECURITY_PLAN.md)

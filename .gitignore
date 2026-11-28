@@ -30,6 +30,10 @@ coverage/
 playwright-report/
 test-results/
 
+# Tool results and competition brief (not for the public repo)
+backend/pentest_tool/results/
+*Competition*Challenge*.pdf
+
 # Logs
 *.log
 

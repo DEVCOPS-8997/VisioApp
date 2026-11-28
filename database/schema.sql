@@ -1,0 +1,1 @@
+-- Owner: Tayyab (T1). users table DDL: see docs/DATABASE_DESIGN.md §2.

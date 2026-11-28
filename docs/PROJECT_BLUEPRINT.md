@@ -49,7 +49,7 @@ sequenceDiagram
   participant P as Portal :5000
   B->>T: POST /api/v1/tests/V4/run {inputs}
   T->>T: validate inputs (allowlist), acquire run lock
-  T->>C: run(inputs, client)
+  T->>C: run(inputs, new_client)
   C->>P: GET /login (build detection)
   C->>P: POST /login (user A, fresh session)
   C->>P: GET /profile/<own_id>  (baseline)
@@ -138,7 +138,7 @@ VisioApp/
 └── README.md                       # also the ZIP README                         [Saif]
 ```
 
-**Clean-up of the scaffold (task T-00):** delete the empty `backend/app/` subfolders, `deploy/`, `security/config/`, `tests/e2e/` and `database/migrations/`, plus every `.gitkeep` in a folder that now has real files. Manual end-to-end steps live in the TEAM plan, not in `tests/e2e/`.
+**Clean-up of the scaffold (task T-00, done):** delete the empty `backend/app/` subfolders, `deploy/`, `security/config/`, `tests/e2e/` and `database/migrations/`, plus every `.gitkeep` in a folder that now has real files. Manual end-to-end steps live in the TEAM plan, not in `tests/e2e/`.
 
 ### 2.1 Template and static path resolution
 
@@ -176,7 +176,7 @@ The script must exclude `__pycache__`, `*.db`, `.env` and `results/`. Inside the
 | Python files, functions, variables | `snake_case` | `check_password_hash`, `current_user()` |
 | Classes | `PascalCase` | `LabClient`, `Result` |
 | Constants | `UPPER_SNAKE` | `TARGET`, `REQUEST_TIMEOUT` |
-| Check modules | `v<n>_<slug>.py`, each exposing `run(inputs, client) -> Result` | `v4_idor.py` |
+| Check modules | `v<n>_<slug>.py`, each exposing `run(inputs, new_client) -> Result` (`new_client()` returns a fresh `LabClient`) | `v4_idor.py` |
 | Test IDs | `V1`…`V6` (uppercase, used in the API, CSV and UI) | `V3` |
 | Templates | `snake_case.html` | `quick_login.html` |
 | CSS/JS files | `kebab-case` | `tool.css` |
