@@ -1,10 +1,43 @@
+﻿# Dependencies / virtual environments
+.venv/
+venv/
+node_modules/
+
+# Python
 __pycache__/
 *.py[cod]
-.venv/
 .pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets (never commit)
 .env
 .env.*
 !.env.example
-instance/*
-!instance/.gitkeep
-node_modules/
+*.pem
+*.key
+
+# Local databases and runtime data
+*.sqlite
+*.sqlite3
+*.db
+instance/
+
+# Build / test output
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Logs
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.claude/

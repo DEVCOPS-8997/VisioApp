@@ -1,25 +1,29 @@
-# VisioApp
+﻿# VisioApp
 
-Hackathon starter for Flask, SQLite, HTML, CSS, and vanilla JavaScript.
+Initial project structure. The stack evident so far is Python Flask + SQLite + HTML/CSS/vanilla JS; final choices are still open (see "Open decisions").
 
-## Run locally
+## Layout
 
-Create a virtual environment, install the dependencies, and start Flask.
+| Path | Purpose | Primary owner |
+| --- | --- | --- |
+| `frontend/` | Templates and static assets (CSS, JS, images) | Ahmed |
+| `backend/app/` | Server application: `api/` (routes), `auth/` (authn/authz), `services/` (business logic), `models/` (data access), `utils/` | Tayyab |
+| `database/` | `migrations/` and `seeds/`. Local DB files are git-ignored | Tayyab |
+| `contracts/` | API definitions and shared contracts between frontend and backend | Tayyab + Ahmed |
+| `security/` | Security configuration, policies and review material | Saif |
+| `tests/` | `unit/`, `integration/`, `e2e/` | Saif |
+| `docs/` | Project documentation | Saif |
+| `deploy/` | Deployment and container configuration | Tayyab |
+| `scripts/` | Developer and automation scripts | shared |
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m flask --app app run --debug
-```
+Ownership is a guideline for branching, not a folder-per-person split. Each role works inside the technical area above.
 
-Open http://127.0.0.1:5000/. To configure a session secret, copy
-`.env.example` to `.env` and fill in `SECRET_KEY`.
+## Conventions
 
-## Find your workspace
+- Lowercase names; `snake_case` for Python, `kebab-case` for web assets.
+- Empty folders contain a `.gitkeep`; delete it when the folder gets real files.
+- Copy `.env.example` to `.env` for local settings. Never commit `.env`.
 
-- Each team member has a Flask blueprint and a service module under `modules/`.
-- Shared HTML lives in `templates/`. CSS, JavaScript, and assets live in `static/`.
-- Use `database.get_db()` within a Flask application context. The SQLite file
-  is created in `instance/` when the first connection opens.
-- Record shared decisions in [API contract](docs/API_CONTRACT.md) and
-  [database schema](docs/DATABASE_SCHEMA.md).
+## Open decisions
+
+Backend entry point and dependency files, how Flask is pointed at `frontend/`, migration tooling, API contract format, and test tooling.
