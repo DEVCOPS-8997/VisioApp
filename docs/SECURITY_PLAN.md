@@ -1,28 +1,28 @@
 # Security plan
 
-Owner: Saif. Skeleton to be filled during the build. Requirements come from [PRD.md](PRD.md) §4.4 and §5.
+Saif owns validation, response marker parsing, defensive tests, and evidence records. The portal controls come from section 4.4 of the project PRD.
 
-## 1. Scope
-Lab-only: Orbitline portal (vulnerable and fixed builds) and VisioScan, all bound to `127.0.0.1`. Synthetic data only.
+## Fixed portal verification
 
-## 2. Deliberate vulnerabilities
-V1–V5 (V6 deferred), each tagged `# INTENTIONAL-VULN V<n>` in the vulnerable build. See PRD §4.2.
+| Control | Automated coverage | Review when the portal is available |
+|---|---|---|
+| F1 Login with parameterized queries and hashed passwords | Valid and invalid login, unknown name with an apostrophe, seeded hash verification | Confirm parameter binding at every DB query |
+| F2 Shared password verification for both sign-in routes | Correct and incorrect passwords on `/quick-login` | Confirm both routes call the same authentication function |
+| F3 Database-backed admin authorization | Standard user denied and seeded admin admitted, including with non-admin role metadata | Confirm the role is loaded from the database on each request |
+| F4 Profile ownership | Owner and admin access, other standard user denied | Confirm the ownership check covers every profile lookup |
+| F5 Output escaping | Plain-text search and ampersand escaping | Review search templates for automatic escaping |
+| F6 Session configuration | Environment-provided secret, debug off, HttpOnly and SameSite cookie assertions | Confirm the app binds to loopback and uses a random secret if the environment variable is empty |
 
-## 3. Fixed-build checklist
-- [ ] F1 Parameterized SQL + Werkzeug password hashes
-- [ ] F2 `/quick-login` uses the same `authenticate()`
-- [ ] F3 Role read from the DB only
-- [ ] F4 Profile ownership check (owner or admin, else 403)
-- [ ] F5 Autoescaped templates, no `|safe` on user input
-- [ ] F6 Secret key from env, debug off, hardened cookie flags
+## Tool inputs and results
 
-## 4. Tool safety controls
-Fixed target, no URL input, 3 s timeout, no redirects, ≤ 8 requests per test, ≤ 40 per Run All, one run at a time, responses shown as text only.
+Validation applies per-form field allowlists, maximum lengths, and ID ranges. The search marker accepts plain text containing `VS26`. The marker parser interprets response HTML as structured data and treats duplicate recognized markers as ambiguous. Unit tests verify the saved API contract shape and password masking in its sample results.
 
-## 5. Evidence handling
-No session cookies or real passwords in evidence; password inputs masked as `***`.
+Live checks of the documented timeout, redirect handling, request limits, and result rendering require the HTTP client and tool API, which are stubs on the current branch.
+
+## Evidence handling
+
+Record the build, test date, action, observed status, and expected behavior. Capture only synthetic account data. Crop browser captures to exclude cookie headers, password fields, and unrelated requests. Mask exported password fields as `***`. [Evidence records](../security/evidence/evidence.md)
 
 ## 6. Known limitations
-- No HTTPS, so the `Secure` cookie flag cannot be set on `http://127.0.0.1`.
-- The tool has no authentication (localhost, single operator).
-- The vulnerable portal may hard-code a weak secret key (documented, lab-only).
+
+The design uses loopback HTTP for the demo. Production HTTPS and Secure cookies are outside the competition scope. The tool design assumes one local operator.

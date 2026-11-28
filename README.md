@@ -35,9 +35,46 @@ docs/                        PRD, blueprint, tech stack, API spec, DB design, te
 
 Full annotated tree: [docs/TEAM_AND_DEVELOPMENT_PLAN.md §2](docs/TEAM_AND_DEVELOPMENT_PLAN.md#2-folder-structure).
 
-## Status
+## Run the defensive tests
 
-Structure and stubs only. Code files contain their owner, purpose and agreed signatures; no logic is implemented yet. Setup and run commands will be added here once the apps run.
+From the repository root, run:
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+The unit tests use the Python standard library. The integration tests use Flask's test client and seed a temporary database for each portal build. Check the evidence log for the latest test results and the prerequisites for running both suites. [Evidence records](security/evidence/evidence.md)
+
+## Portal setup after integration
+
+Use Python 3.12 and install the dependencies from `requirements.txt`. After the app and seed implementations are available, run the seed command for the build you are testing. Re-running the command resets that build's demo database.
+
+```sh
+python -m pip install -r requirements.txt
+python database/seeds/seed.py --db backend/portal_vulnerable/users.db --passwords plain
+python -m backend.portal_vulnerable.app
+```
+
+Stop the baseline portal before starting the fixed build on the same port.
+
+```sh
+python database/seeds/seed.py --db backend/portal_fixed/users.db --passwords hashed
+python -m backend.portal_fixed.app
+```
+
+Start the tool in another terminal with `python -m backend.pentest_tool.app` once its application factory is implemented. The planned addresses are `http://127.0.0.1:5000` for the portal and `http://127.0.0.1:5001` for the tool.
+
+| Demo account | Seed password | Role |
+|---|---|---|
+| `alice` | `alice-lab-2026` | Standard user |
+| `bob` | `bob-lab-2026` | Standard user |
+| `admin` | `admin-lab-2026` | Admin |
+
+Sign in as Alice, verify that her profile opens and that the admin page is denied, then sign out and try an incorrect password. A safe search test is `VS26 Research & Development`. The local demo uses HTTP and synthetic accounts. [Security plan](docs/SECURITY_PLAN.md)
+
+## Package the defensive review
+
+`python scripts/package_zip.py --team YOUR_TEAM_ID` writes `dist/YOUR_TEAM_ID_DefensiveReview.zip`. The archive contains the defensive tests, their fixtures, validation and marker code, and evidence records. The complete competition submission depends on the runnable apps and verified evidence. [Evidence records](security/evidence/evidence.md)
 
 ## Docs
 

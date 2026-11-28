@@ -1,4 +1,10 @@
-"""Flask test_client: positive paths work, flaws V1-V5 present.
+"""Verify normal portal behavior on the competition's baseline build."""
 
-Owner: Saif (S4). Stub only: no logic yet.
-"""
+import unittest
+
+from tests.integration.portal_case import PortalTests
+
+
+class TestPortalBaseline(PortalTests, unittest.TestCase):
+    build = "vulnerable"
+    password_mode = "plain"
